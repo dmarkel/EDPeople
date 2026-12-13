@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>04 · Sitting at stations</title>
+<link rel="stylesheet" href="../shared/ui.css">
+<style>
+  .label { font: 600 12px ui-sans-serif, -apple-system, "Segoe UI", sans-serif; color: #1d2730;
+    background: rgba(255,255,255,.9); border: 1px solid #d4dbe1; border-radius: 6px; padding: 3px 7px;
+    white-space: nowrap; text-align: center; line-height: 1.3; }
+  .label span { display: block; font-weight: 400; color: #5d6b77; font-size: 11px; }
+  .sign { font: 700 12px ui-sans-serif, -apple-system, sans-serif; letter-spacing: .06em; color: #fff;
+    background: #2c5d73; padding: 4px 9px; border-radius: 4px; text-transform: uppercase; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div class="hud">
+  <a class="crumb" href="../index.html">← All prototypes</a>
+  <h1>04 · Sitting at stations</h1>
+  <div>Everyone can sit now: at a <b>computer desk</b> (nurse, physician, registration and security stations) or on a <b>chair</b> (waiting area). <b>Stations</b> runs a live scene; <b>Line-up</b> seats all 16 characters side by side.</div>
+  <div class="stats" id="stats">Loading…</div>
+</div>
+<div class="loading" id="loading">Loading characters…</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import GUI from 'three/addons/libs/lil-gui.module.min.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { createStage, addStudioFloor } from '../shared/stage.js';
+import { loadCatalog, loadTemplate, Character, applyLook, DEFAULT_LOOK } from '../shared/characters.js';
+import { Walker, applySpacing, routeLine } from '../shared/locomotion.js';
+import { FURNITURE, approachPose, SitRoutine, makeWorkstation, makeWaitingChair, placeAt } from '../shared/seating.js';
+import { Typing } from '../shared/ik.js';
+import { equipProps } from '../shared/props.js';
+
+const PI = Math.PI;
+const ROLE = {
+  provider_doctor_f01: 'Physician', provider_doctor_m01: 'Physician', provider_nurse_f01: 'Nurse', provider_nurse_m01: 'Nurse',
+  provider_surgeon_f01: 'Surgeon', provider_surgeon_m01: 'Surgeon', transport_tech_f01: 'Transport', transport_tech_m01: 'Transport',
+  ems_paramedic_f01: 'Paramedic', ems_paramedic_m01: 'Paramedic', security_f01: 'Security', security_m01: 'Security',
+  registration_clerk_f01: 'Registration', registration_clerk_m01: 'Registration', patient_adult_f01: 'Patient', patient_adult_m01: 'Patient',
+};
+const IDS = Object.keys(ROLE);
+
+// ---------------------------------------------------------------- layout (metres, top view)
+// Seat = floor point under the seated person's hip joint, r = the way they face.
+const SEATS = {
+  ns1: { x: -2.4, z: -2.6, r: PI, kind: 'desk' }, ns2: { x: -0.8, z: -2.6, r: PI, kind: 'desk' },
+  ns3: { x: 0.8, z: -2.6, r: PI, kind: 'desk' },  ns4: { x: 2.4, z: -2.6, r: PI, kind: 'desk' },
+  ps1: { x: 4.6, z: -1.6, r: PI / 2, kind: 'desk' }, ps2: { x: 4.6, z: 0.2, r: PI / 2, kind: 'desk' },
+  reg1: { x: -6.4, z: -2.8, r: 0, kind: 'desk' }, reg2: { x: -4.7, z: -2.8, r: 0, kind: 'desk' },
+  sec: { x: 7.6, z: 2.6, r: -PI / 2, kind: 'desk' },
+  ...Object.fromEntries([0, 1, 2, 3, 4].map(i => [`w${i + 1}`, { x: -7.8 + i * 0.76, z: 2.6, r: PI, kind: 'chair' }])),
+};
+const pt = (x, z, extra) => ({ x, z, ...extra });
+const sit = (seat, dwellTime, extra) => ({ sit: SEATS[seat].kind, seat: SEATS[seat], seatId: seat, dwellTime, ...extra });
+const PLANS = {
+  registration_clerk_f01: { seated: 'reg1' },
+  registration_clerk_m01: { seated: 'reg2' },
+  provider_nurse_f01: { speed: 1.25, route: [pt(-1.6, -0.9), sit('ns1', 14), pt(-3.6, -0.6), pt(-2.8, 0.9, { dwell: 'check_chart', dwellTime: 6, face: [-2.8, -0.5] }), pt(-1.2, 0.4)] },
+  provider_nurse_m01: { speed: 1.2, route: [pt(1.6, -0.9), sit('ns3', 12), pt(-0.2, -0.8), pt(0.4, 1.3, { dwell: 'look_around', dwellTime: 4 }), pt(2.2, 0.6)] },
+  provider_doctor_f01: { speed: 1.2, route: [pt(3.6, 1.2), sit('ps2', 13), pt(3.3, -0.4), pt(1.0, 0.6, { dwell: 'check_chart', dwellTime: 5, face: [1.0, -1] }), pt(3.0, 1.8)] },
+  provider_doctor_m01: { speed: 1.1, route: [pt(3.4, -2.6), sit('ps1', 16), pt(3.3, -0.2), pt(5.8, 1.8, { dwell: 'look_around', dwellTime: 4 }), pt(3.0, -1.2)] },
+  provider_surgeon_f01: { speed: 1.35, route: [pt(0.1, -1.1), sit('ns2', 10), pt(-1.8, -1.0), pt(-3.2, 1.6), pt(2.5, 2.2), pt(1.4, 0.0)] },
+  provider_surgeon_m01: { speed: 1.3, route: [pt(3.3, -1.3), sit('ns4', 11), pt(1.2, -1.0), pt(-0.5, 1.7), pt(5.6, 2.6), pt(4.0, -0.4)] },
+  patient_adult_f01: { speed: 1.0, route: [pt(-2.0, 3.6), pt(-6.4, -0.6, { dwell: 'idle', dwellTime: 6, face: [-6.4, -2.8] }), pt(-7.2, 1.7), sit('w1', 14, { side: -1 }), pt(-4.0, 1.6), pt(0.5, 3.4)] },
+  patient_adult_m01: { speed: 1.05, route: [pt(-1.0, 1.0), pt(-4.7, -0.6, { dwell: 'idle', dwellTime: 6, face: [-4.7, -2.8] }), pt(-4.2, 1.3), sit('w4', 15, { side: 1 }), pt(-3.0, 2.4), pt(1.8, 3.6)] },
+  security_f01: { speed: 1.0, route: [pt(6.4, 1.1), sit('sec', 18), pt(6.0, 3.6), pt(1.0, 3.7, { dwell: 'look_around', dwellTime: 4 }), pt(5.8, 3.4)] },
+  security_m01: { speed: 1.0, route: [pt(-3.0, 3.7, { dwell: 'look_around', dwellTime: 5 }), pt(5.0, 3.6), pt(6.0, 1.0, { dwell: 'look_around', dwellTime: 4 }), pt(2.0, 1.3)] },
+  transport_tech_f01: { speed: 1.25, route: [pt(-3.0, 1.9), sit('w3', 8, { side: 1 }), pt(-3.5, 1.7), pt(1.5, 1.2), pt(6.5, 0.8, { dwell: 'look_around', dwellTime: 3 }), pt(0.0, 2.6)] },
+  transport_tech_m01: { speed: 1.3, route: [pt(6.4, -0.2), pt(1.6, 0.6), pt(-1.2, 2.2), pt(-6.0, 1.8), sit('w5', 7, { side: 1 }), pt(-4.5, 3.6), pt(3.0, 2.9)] },
+  ems_paramedic_f01: { speed: 1.3, route: [pt(9.0, 1.4), pt(3.0, -0.9), pt(-0.6, -1.3, { dwell: 'check_chart', dwellTime: 6, face: [-0.6, -3] }), pt(2.6, 1.1), pt(9.0, 2.2)] },
+  ems_paramedic_m01: { speed: 1.3, route: [pt(9.0, 2.0), pt(3.0, -0.5), pt(0.2, -1.3, { dwell: 'look_around', dwellTime: 6 }), pt(2.8, 1.5), pt(9.0, 2.8)] },
+};
+
+const KEY = 'proto04-settings';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+const S = Object.assign({
+  mode: 'stations', lineupKind: 'desk', typing: true, lean: 0.26, labels: true, showRoutes: false,
+  timeScale: 1, sitTime: 1, textures: '1024', camera: 'overview', ...DEFAULT_LOOK,
+}, saved);
+
+const stage = createStage(document.getElementById('app'), {
+  cameraPos: [0.6, 10.5, 12.5], target: [0.2, 0.2, -0.4], fov: 42, shadowExtent: 12, background: '#e9edf0', keyIntensity: 1.8,
+});
+stage.key.shadow.mapSize.set(4096, 4096);
+stage.controls.maxDistance = 40;
+addStudioFloor(stage.scene, 24);
+
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.domElement.style.cssText = 'position:fixed;inset:0;pointer-events:none';
+document.body.appendChild(labelRenderer.domElement);
+const resizeLabels = () => labelRenderer.setSize(innerWidth, innerHeight);
+addEventListener('resize', resizeLabels); resizeLabels();
+
+// ---------------------------------------------------------------- furniture
+const furniture = new THREE.Group();
+const lineupFurniture = new THREE.Group();
+stage.scene.add(furniture, lineupFurniture);
+const mat = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.6 });
+function box(w, h, d, m, x, y, z, parent = furniture) {
+  const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z);
+  b.castShadow = b.receiveShadow = true; parent.add(b); return b;
+}
+function sign(text, x, y, z) {
+  const d = document.createElement('div'); d.className = 'sign'; d.textContent = text;
+  const o = new CSS2DObject(d); o.position.set(x, y, z); furniture.add(o); return o;
+}
+// desk data for the typing layer, in each seat's frame
+const deskInfo = () => ({ keyboard: [FURNITURE.hipToDeskEdge + 0.12, FURNITURE.deskHeight + 0.01], mouse: [-0.3, FURNITURE.hipToDeskEdge + 0.14, FURNITURE.deskHeight + 0.01] });
+
+const WS = {};    // seat id -> workstation (its chair is pulled out / pushed in by the sit routine)
+let LWS = [];     // line-up workstations
+function buildStations() {
+  furniture.clear();
+  for (const [id, s] of Object.entries(SEATS)) {
+    if (s.kind === 'desk') furniture.add(WS[id] = placeAt(makeWorkstation({ width: id.startsWith('ns') ? 1.4 : 1.3, screens: id.startsWith('ps') ? 2 : 1, parked: true }), s));
+    else furniture.add(placeAt(makeWaitingChair(), s));
+  }
+  // nurse station back counter (high, behind the screens) and registration counter (patient side)
+  const counter = mat(0xb9c7cf), top = mat(0xf1ede4);
+  box(6.6, 1.05, 0.3, counter, 0, 0.525, -3.75); box(6.7, 0.04, 0.4, top, 0, 1.07, -3.75);
+  box(3.6, 1.05, 0.3, counter, -5.55, 0.525, -1.75); box(3.7, 0.04, 0.42, top, -5.55, 1.07, -1.75);
+  box(0.3, 1.05, 2.6, counter, 5.85, 0.525, -0.7); box(0.4, 0.04, 2.7, top, 5.85, 1.07, -0.7);
+  sign('Nurse station', 0, 1.6, -3.75); sign('Physician station', 5.85, 1.6, -0.7);
+  sign('Registration', -5.55, 1.6, -1.75); sign('Waiting', -6.3, 1.4, 3.1); sign('Security', 8.0, 1.6, 2.6);
+}
+
+function buildLineup() {
+  lineupFurniture.clear();
+  LWS = lineupSeats().map(s => { const f = placeAt(S.lineupKind === 'desk' ? makeWorkstation({ width: 1.1, screens: 0 }) : makeWaitingChair(), s); lineupFurniture.add(f); return f; });
+}
+// two rows of 8 facing the camera (+Z); the back row sits higher on a riser-free stagger
+const lineupSeats = () => IDS.map((id, i) => ({ x: ((i % 8) - 3.5) * 1.3 + (i >= 8 ? 0.65 : 0), z: i < 8 ? 0.2 : -2.0, r: 0, kind: S.lineupKind }));
+
+// ---------------------------------------------------------------- people
+const catalog = await loadCatalog();
+const people = [];   // {id, ch, walker?, routine?, typing?, label, plan}
+
+function makeLabel(id) {
+  const div = document.createElement('div'); div.className = 'label';
+  div.innerHTML = `${ROLE[id]}<span>${/_f\d+$/.test(id) ? 'female' : 'male'}</span>`;
+  const o = new CSS2DObject(div); stage.scene.add(o); return o;
+}
+
+async function spawn(id) {
+  const entry = catalog[id];
+  if (!entry) return null;
+  const ch = new Character(await loadTemplate(entry, S.textures), entry);
+  equipProps(ch); applyLook(ch.model, S);
+  stage.scene.add(ch.root);
+  const p = { id, ch, plan: PLANS[id] ?? { route: [pt(0, 0), pt(1, 0)] }, label: makeLabel(id), head: ch.bone('Bip01 Head') };
+  people.push(p);
+  return p;
+}
+
+// someone sitting permanently (clerks; everyone in the line-up)
+function seatNow(p, seat, kind, ws) {
+  p.walker = null;
+  const a = approachPose(p.ch, seat, kind);
+  p.ch.root.position.set(a.x, 0, a.z); p.ch.root.rotation.y = a.r;
+  p.routine = new SitRoutine(p.ch, kind, { duration: Infinity, seatedStart: true, seat, furniture: kind === 'desk' ? ws : null });
+  p.typing = kind === 'desk' ? new Typing(p.ch, { ...seat, ...deskInfo() }, { lean: S.lean }) : null;
+}
+
+function startStations() {
+  furniture.visible = true; lineupFurniture.visible = false;
+  for (const p of people) {
+    p.routine = null; p.typing = null;
+    if (p.plan.seated) { seatNow(p, SEATS[p.plan.seated], 'desk', WS[p.plan.seated]); continue; }
+    const route = p.plan.route.map(r => (r.sit ? { ...r, dwellTime: r.dwellTime * S.sitTime, furniture: WS[r.seatId] } : r));
+    p.walker = new Walker(p.ch, route, { speed: p.plan.speed ?? 1.2 });
+    p.typingBySeat = {};
+    for (const r of route) if (r.sit === 'desk') p.typingBySeat[r.seatId] = new Typing(p.ch, { ...r.seat, ...deskInfo() }, { lean: S.lean });
+  }
+  drawRoutes();
+}
+
+function startLineup() {
+  furniture.visible = false; lineupFurniture.visible = true;
+  buildLineup();
+  const seats = lineupSeats();
+  people.forEach(p => seatNow(p, seats[IDS.indexOf(p.id)], S.lineupKind, LWS[IDS.indexOf(p.id)]));
+  routes.visible = false;
+}
+
+// everyone in the line-up stands up and sits down again (staggered)
+function standAndSit() {
+  if (S.mode !== 'lineup') return;
+  people.forEach((p, i) => setTimeout(() => {
+    const r = p.routine; if (!r) return;
+    r.standUp();
+    p.again = true;
+  }, i * 180));
+}
+
+const routes = new THREE.Group(); stage.scene.add(routes);
+function drawRoutes() {
+  routes.clear();
+  const colors = [0x2a9d8f, 0xe76f51, 0x264653, 0xf4a261, 0x8a5cf6, 0xe9c46a, 0x1f77b4, 0xd62728];
+  people.filter(p => p.walker).forEach((p, i) => routes.add(routeLine(p.walker.route, colors[i % colors.length])));
+  routes.visible = S.mode === 'stations' && S.showRoutes;
+}
+
+function setMode() {
+  if (S.mode === 'lineup') {
+    startLineup();
+    stage.camera.position.set(1.2, 4.4, 10.5); stage.controls.target.set(0.9, 0.6, -1.0);
+  } else {
+    startStations();
+    aimCamera(S.camera);
+  }
+  save();
+}
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
+function refreshLook() {
+  for (const p of people) {
+    applyLook(p.ch.model, S);
+    p.label.visible = S.labels;
+    for (const t of [p.typing, ...Object.values(p.typingBySeat ?? {})]) if (t) t.lean = S.lean;
+  }
+  labelRenderer.domElement.style.display = S.labels ? '' : 'none';
+  routes.visible = S.mode === 'stations' && S.showRoutes;
+  save();
+}
+
+// ---------------------------------------------------------------- UI
+const gui = new GUI({ title: 'Adjust' });
+gui.add(S, 'mode', { 'Stations (live)': 'stations', 'Line-up (all 16 seated)': 'lineup' }).onChange(setMode);
+const fS = gui.addFolder('Sitting');
+fS.add(S, 'lineupKind', { 'Computer desk': 'desk', 'Waiting chair': 'chair' }).name('line-up seat').onChange(() => { if (S.mode === 'lineup') setMode(); else save(); });
+fS.add({ standAndSit }, 'standAndSit').name('Line-up: stand up + sit again');
+fS.add(S, 'typing').name('hands on keyboard (IK)').onChange(save);
+fS.add(S, 'lean', 0, 0.5, 0.01).name('lean toward screen').onChange(refreshLook);
+fS.add(S, 'sitTime', 0.3, 3, 0.05).name('time seated ×').onFinishChange(() => { save(); if (S.mode === 'stations') startStations(); });
+const fV = gui.addFolder('View');
+fV.add(S, 'timeScale', 0.1, 3, 0.05).name('sim time ×');
+fV.add(S, 'camera', { Overview: 'overview', Free: 'free', 'Nurse station': 'ns', 'Registration': 'reg', 'Waiting area': 'wait', 'Physician station': 'ps' }).onChange(v => { aimCamera(v); save(); });
+fV.add(S, 'labels').name('name labels').onChange(refreshLook);
+fV.add(S, 'showRoutes').name('show routes').onChange(refreshLook);
+const fL = gui.addFolder('Look (materials)');
+fL.add(S, 'roughnessScale', 0.4, 1.6, 0.01).name('roughness ×').onChange(refreshLook);
+fL.add(S, 'normalScale', 0, 2.5, 0.05).name('normal detail ×').onChange(refreshLook);
+fL.add(S, 'envIntensity', 0, 2, 0.05).name('reflections').onChange(refreshLook);
+fL.close();
+gui.add({ copy() {
+  navigator.clipboard?.writeText(JSON.stringify(S, null, 2));
+  const t = document.getElementById('toast');
+  t.textContent = 'Settings copied - paste them to Claude to make them the default';
+  t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2600);
+} }, 'copy').name('📋 Copy settings');
+gui.add({ reset() { try { localStorage.removeItem(KEY); } catch {} location.reload(); } }, 'reset').name('Reset to defaults');
+stage.controls.addEventListener('start', () => { if (S.camera !== 'free') { S.camera = 'free'; gui.controllersRecursive().forEach(c => c.updateDisplay()); } });
+
+const VIEWS = {
+  overview: [[0.6, 10.5, 12.5], [0.2, 0.2, -0.4]], ns: [[1.2, 2.6, 1.6], [-0.2, 0.9, -2.8]], reg: [[-3.0, 2.2, 1.6], [-5.6, 0.9, -2.2]],
+  wait: [[-3.0, 1.9, 6.0], [-6.2, 0.7, 2.4]], ps: [[7.6, 2.4, 2.6], [4.6, 0.9, -0.7]],
+};
+function aimCamera(v) {
+  if (S.mode !== 'stations' || !VIEWS[v]) return;
+  stage.camera.position.set(...VIEWS[v][0]); stage.controls.target.set(...VIEWS[v][1]);
+}
+
+// ---------------------------------------------------------------- loop
+let fpsT = 0, frames = 0, fps = 0, statT = 0;
+const hp = new THREE.Vector3();
+stage.onTick(dtRaw => {
+  frames++; fpsT += dtRaw;
+  if (fpsT >= 0.5) { fps = frames / fpsT; frames = 0; fpsT = 0; }
+  const dt = dtRaw * S.timeScale;
+  const walkers = people.filter(p => p.walker).map(p => p.walker);
+  applySpacing(walkers);
+  let seated = 0;
+  for (const p of people) {
+    let typingNow = null, active = false;
+    if (p.walker) {
+      p.walker.update(dt);
+      const w = p.walker, t = w.target;
+      if (w.state === 'sitting' && t.sit === 'desk') {
+        typingNow = p.typingBySeat[t.seatId];
+        active = w.sit.phase === 'sit' && w.sit.t > 0.4;
+      }
+      for (const [k, ty] of Object.entries(p.typingBySeat)) if (ty !== typingNow && ty.w > 0) ty.update(dt, false);
+      if (w.state === 'sitting') seated++;
+    } else if (p.routine) {
+      p.routine.update(dt);
+      if (p.routine.done && p.again) {       // line-up replay: sit straight back down
+        p.again = false;
+        const seat = lineupSeats()[IDS.indexOf(p.id)];
+        const a = approachPose(p.ch, seat, S.lineupKind);
+        p.ch.root.position.set(a.x, 0, a.z); p.ch.root.rotation.y = a.r;
+        const ws = LWS[IDS.indexOf(p.id)];
+        setTimeout(() => { p.routine = new SitRoutine(p.ch, S.lineupKind, { duration: Infinity, seat, furniture: S.lineupKind === 'desk' ? ws : null }); }, 600);
+        p.routine = null;
+      }
+      typingNow = p.typing;
+      active = p.routine?.phase === 'sit' && p.routine.t > 0.4;
+      if (p.routine?.phase === 'sit') seated++;
+    } else p.ch.update(dt);
+    if (typingNow) { typingNow.update(dt, active && S.typing); (p.walker?.sit ?? p.routine)?.guard?.apply(1, dt); }   // palms rest ON the desk
+    // label follows the head (the root stays at the approach spot while sitting)
+    p.head.getWorldPosition(hp);
+    p.label.position.set(hp.x, hp.y + 0.38, hp.z);
+  }
+  labelRenderer.render(stage.scene, stage.camera);
+  statT -= dtRaw;
+  if (statT <= 0) {
+    statT = 0.5;
+    const info = stage.renderer.info.render;
+    document.getElementById('stats').innerHTML =
+      `<b>${people.length}</b> people · <b>${seated}</b> seated · <b>${fps.toFixed(0)}</b> fps · ${info.calls} draw calls · ${(info.triangles / 1000).toFixed(0)}k triangles`;
+  }
+});
+
+buildStations();
+await Promise.all(IDS.map(spawn));
+people.sort((a, b) => IDS.indexOf(a.id) - IDS.indexOf(b.id));
+const missing = IDS.filter(id => !catalog[id]);
+setMode();
+refreshLook();
+if (S.mode === 'stations') aimCamera(S.camera);
+document.getElementById('loading').style.display = 'none';
+if (missing.length) document.getElementById('stats').textContent = 'Missing from catalog: ' + missing.join(', ');
+window.__proto = { stage, people, S, setMode, standAndSit, SEATS };
+</script>
+</body>
+</html>

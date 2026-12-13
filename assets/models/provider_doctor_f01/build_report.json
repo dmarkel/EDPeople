@@ -1,0 +1,342 @@
+{
+  "1024": {
+    "id": "provider_doctor_f01",
+    "tex_size": 1024,
+    "height_m": 1.733,
+    "clips": {
+      "idle": {
+        "frames": 467,
+        "seconds": 15.533,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.214
+      },
+      "walk_alt": {
+        "frames": 38,
+        "seconds": 1.233,
+        "speed_mps": 1.322
+      },
+      "walk_fast": {
+        "frames": 32,
+        "seconds": 1.033,
+        "speed_mps": 1.53
+      },
+      "look_around": {
+        "frames": 135,
+        "seconds": 4.467,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 365,
+        "seconds": 12.133,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 150,
+        "seconds": 4.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": 0.037,
+            "z": 0.656,
+            "facing": -1.675
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 153,
+        "seconds": 5.067,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": -0.124,
+            "z": 1.039,
+            "facing": 0.0
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 148,
+        "seconds": 4.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.013,
+            "z": -0.45,
+            "facing": -0.101
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 101,
+        "seconds": 3.333,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.0,
+            "z": -0.053,
+            "facing": -0.0
+          }
+        }
+      }
+    },
+    "log": [
+      "avatar Medical_Female_02.fbx bones 80 root Bip01 Pelvis meshes [('f153_hipoly_81_bones_opacity', 9264)]",
+      "clip idle [inplace]: frames 1-467 (467), leg scale 1.000, root drift removed 0.000 m",
+      "clip walk [inplace]: frames 1-37 (37), leg scale 1.000, root drift removed 1.457 m",
+      "clip walk_alt [inplace]: frames 1-38 (38), leg scale 1.000, root drift removed 1.630 m",
+      "clip walk_fast [inplace]: frames 1-32 (32), leg scale 1.000, root drift removed 1.582 m",
+      "clip look_around [inplace]: frames 1-135 (135), leg scale 1.000, root drift removed 0.000 m",
+      "clip check_chart [inplace]: frames 1-365 (365), leg scale 1.000, root drift removed 0.000 m",
+      "clip sit_down_desk [absolute]: frames 1-150 (150), leg scale 1.000, root drift removed 0.000 m",
+      "clip sit_idle_desk [absolute]: frames 1-788 (360), leg scale 1.000, root drift removed 0.000 m",
+      "  aligned sit_idle_desk to last frame of sit_down_desk: turn -90.0 deg, move 0.652 m",
+      "  trimmed sit_idle_desk to 360 frames with a 20-frame loop blend",
+      "clip stand_up_desk [absolute]: frames 1-153 (153), leg scale 1.000, root drift removed 0.000 m",
+      "  aligned stand_up_desk to first frame of sit_idle_desk: turn -90.0 deg, move 0.652 m",
+      "clip sit_down_chair [absolute]: frames 1-148 (148), leg scale 1.000, root drift removed 0.000 m",
+      "clip sit_idle_chair [absolute]: frames 1-998 (360), leg scale 1.000, root drift removed 0.000 m",
+      "  aligned sit_idle_chair to last frame of sit_down_chair: turn -0.0 deg, move 0.453 m",
+      "  trimmed sit_idle_chair to 360 frames with a 20-frame loop blend",
+      "clip stand_up_chair [absolute]: frames 1-101 (101), leg scale 1.000, root drift removed 0.000 m",
+      "  aligned stand_up_chair to first frame of sit_idle_chair: turn 0.0 deg, move 0.453 m",
+      "  roughness from spec f153_body_specular.tga: spec p2=0.000 p98=0.239",
+      "  material f153_body: color=True normal=True spec=True alpha=False",
+      "  roughness from spec f153_head_specular.tga: spec p2=0.000 p98=0.192",
+      "  material f153_head: color=True normal=True spec=True alpha=False",
+      "  material f153_opacity: color=True normal=False spec=False alpha=True",
+      "  roughness from spec f153_stetoskop_specular.tga: spec p2=0.000 p98=0.431",
+      "  material f153_stetoskop: color=True normal=True spec=True alpha=False",
+      "facing fix yaw=0 deg, floor offset 0.004 m, height 1.733 m",
+      "wrote assets/models/provider_doctor_f01/provider_doctor_f01_1024.glb (5.33 MB)"
+    ],
+    "glb_mb": 5.33
+  },
+  "2048": {
+    "id": "provider_doctor_f01",
+    "tex_size": 2048,
+    "height_m": 1.733,
+    "clips": {
+      "idle": {
+        "frames": 467,
+        "seconds": 15.533,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.214
+      },
+      "walk_alt": {
+        "frames": 38,
+        "seconds": 1.233,
+        "speed_mps": 1.322
+      },
+      "walk_fast": {
+        "frames": 32,
+        "seconds": 1.033,
+        "speed_mps": 1.53
+      },
+      "look_around": {
+        "frames": 135,
+        "seconds": 4.467,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 365,
+        "seconds": 12.133,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 150,
+        "seconds": 4.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": 0.037,
+            "z": 0.656,
+            "facing": -1.675
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 153,
+        "seconds": 5.067,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": -0.124,
+            "z": 1.039,
+            "facing": 0.0
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 148,
+        "seconds": 4.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.013,
+            "z": -0.45,
+            "facing": -0.101
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 101,
+        "seconds": 3.333,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.0,
+            "z": -0.053,
+            "facing": -0.0
+          }
+        }
+      }
+    },
+    "log": [
+      "avatar Medical_Female_02.fbx bones 80 root Bip01 Pelvis meshes [('f153_hipoly_81_bones_opacity', 9264)]",
+      "clip idle [inplace]: frames 1-467 (467), leg scale 1.000, root drift removed 0.000 m",
+      "clip walk [inplace]: frames 1-37 (37), leg scale 1.000, root drift removed 1.457 m",
+      "clip walk_alt [inplace]: frames 1-38 (38), leg scale 1.000, root drift removed 1.630 m",
+      "clip walk_fast [inplace]: frames 1-32 (32), leg scale 1.000, root drift removed 1.582 m",
+      "clip look_around [inplace]: frames 1-135 (135), leg scale 1.000, root drift removed 0.000 m",
+      "clip check_chart [inplace]: frames 1-365 (365), leg scale 1.000, root drift removed 0.000 m",
+      "clip sit_down_desk [absolute]: frames 1-150 (150), leg scale 1.000, root drift removed 0.000 m",
+      "clip sit_idle_desk [absolute]: frames 1-788 (360), leg scale 1.000, root drift removed 0.000 m",
+      "  aligned sit_idle_desk to last frame of sit_down_desk: turn -90.0 deg, move 0.652 m",
+      "  trimmed sit_idle_desk to 360 frames with a 20-frame loop blend",
+      "clip stand_up_desk [absolute]: frames 1-153 (153), leg scale 1.000, root drift removed 0.000 m",
+      "  aligned stand_up_desk to first frame of sit_idle_desk: turn -90.0 deg, move 0.652 m",
+      "clip sit_down_chair [absolute]: frames 1-148 (148), leg scale 1.000, root drift removed 0.000 m",
+      "clip sit_idle_chair [absolute]: frames 1-998 (360), leg scale 1.000, root drift removed 0.000 m",
+      "  aligned sit_idle_chair to last frame of sit_down_chair: turn -0.0 deg, move 0.453 m",
+      "  trimmed sit_idle_chair to 360 frames with a 20-frame loop blend",
+      "clip stand_up_chair [absolute]: frames 1-101 (101), leg scale 1.000, root drift removed 0.000 m",
+      "  aligned stand_up_chair to first frame of sit_idle_chair: turn 0.0 deg, move 0.453 m",
+      "  roughness from spec f153_body_specular.tga: spec p2=0.000 p98=0.239",
+      "  material f153_body: color=True normal=True spec=True alpha=False",
+      "  roughness from spec f153_head_specular.tga: spec p2=0.000 p98=0.196",
+      "  material f153_head: color=True normal=True spec=True alpha=False",
+      "  material f153_opacity: color=True normal=False spec=False alpha=True",
+      "  roughness from spec f153_stetoskop_specular.tga: spec p2=0.000 p98=0.431",
+      "  material f153_stetoskop: color=True normal=True spec=True alpha=False",
+      "facing fix yaw=0 deg, floor offset 0.004 m, height 1.733 m",
+      "wrote assets/models/provider_doctor_f01/provider_doctor_f01_2048.glb (9.78 MB)"
+    ],
+    "glb_mb": 9.78
+  }
+}

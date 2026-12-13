@@ -1,0 +1,4290 @@
+{
+  "provider_doctor_f01": {
+    "role": "provider",
+    "label": "Physician (female, white coat + stethoscope)",
+    "source": "rocketbox",
+    "avatar": "Professions/Medical_Female_02",
+    "variantOf": null,
+    "props": [],
+    "files": {
+      "1024": "assets/models/provider_doctor_f01/provider_doctor_f01_1024.glb",
+      "2048": "assets/models/provider_doctor_f01/provider_doctor_f01_2048.glb"
+    },
+    "sizesMB": {
+      "1024": 5.33,
+      "2048": 9.78
+    },
+    "height_m": 1.733,
+    "clips": {
+      "idle": {
+        "frames": 467,
+        "seconds": 15.533,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.214
+      },
+      "walk_alt": {
+        "frames": 38,
+        "seconds": 1.233,
+        "speed_mps": 1.322
+      },
+      "walk_fast": {
+        "frames": 32,
+        "seconds": 1.033,
+        "speed_mps": 1.53
+      },
+      "look_around": {
+        "frames": 135,
+        "seconds": 4.467,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 365,
+        "seconds": 12.133,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 150,
+        "seconds": 4.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": 0.037,
+            "z": 0.656,
+            "facing": -1.675
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 153,
+        "seconds": 5.067,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": -0.124,
+            "z": 1.039,
+            "facing": 0.0
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 148,
+        "seconds": 4.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.013,
+            "z": -0.45,
+            "facing": -0.101
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 101,
+        "seconds": 3.333,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.0,
+            "z": -0.053,
+            "facing": -0.0
+          }
+        }
+      }
+    }
+  },
+  "provider_doctor_m01": {
+    "role": "provider",
+    "label": "Physician (male, senior, white coat + tie + stethoscope)",
+    "source": "rocketbox",
+    "avatar": "Professions/Medical_Male_03",
+    "variantOf": null,
+    "props": [],
+    "files": {
+      "1024": "assets/models/provider_doctor_m01/provider_doctor_m01_1024.glb",
+      "2048": "assets/models/provider_doctor_m01/provider_doctor_m01_2048.glb"
+    },
+    "sizesMB": {
+      "1024": 4.39,
+      "2048": 9.99
+    },
+    "height_m": 1.796,
+    "clips": {
+      "idle": {
+        "frames": 351,
+        "seconds": 11.667,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.012
+      },
+      "walk_alt": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.348
+      },
+      "walk_fast": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.495
+      },
+      "look_around": {
+        "frames": 140,
+        "seconds": 4.633,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 484,
+        "seconds": 16.1,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 127,
+        "seconds": 4.2,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.0,
+            "z": -0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.003,
+            "z": 0.649,
+            "facing": -1.575
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 103,
+        "seconds": 3.4,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.254,
+            "z": 1.202,
+            "facing": 0.004
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 88,
+        "seconds": 2.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": -0.003,
+            "z": -0.462,
+            "facing": 0.004
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 76,
+        "seconds": 2.5,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": 0.016,
+            "z": -0.038,
+            "facing": 0.0
+          }
+        }
+      }
+    }
+  },
+  "provider_nurse_f01": {
+    "role": "provider",
+    "label": "Nurse (female, white tunic + trousers)",
+    "source": "rocketbox",
+    "avatar": "Professions/Medical_Female_01",
+    "variantOf": null,
+    "props": [],
+    "files": {
+      "1024": "assets/models/provider_nurse_f01/provider_nurse_f01_1024.glb",
+      "2048": "assets/models/provider_nurse_f01/provider_nurse_f01_2048.glb"
+    },
+    "sizesMB": {
+      "1024": 6.02,
+      "2048": 14.53
+    },
+    "height_m": 1.739,
+    "clips": {
+      "idle": {
+        "frames": 467,
+        "seconds": 15.533,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.214
+      },
+      "walk_alt": {
+        "frames": 38,
+        "seconds": 1.233,
+        "speed_mps": 1.322
+      },
+      "walk_fast": {
+        "frames": 32,
+        "seconds": 1.033,
+        "speed_mps": 1.53
+      },
+      "look_around": {
+        "frames": 135,
+        "seconds": 4.467,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 365,
+        "seconds": 12.133,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 150,
+        "seconds": 4.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": 0.037,
+            "z": 0.656,
+            "facing": -1.675
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 153,
+        "seconds": 5.067,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": -0.124,
+            "z": 1.039,
+            "facing": 0.0
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 148,
+        "seconds": 4.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.013,
+            "z": -0.45,
+            "facing": -0.101
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 101,
+        "seconds": 3.333,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.0,
+            "z": -0.053,
+            "facing": -0.0
+          }
+        }
+      }
+    }
+  },
+  "provider_nurse_m01": {
+    "role": "provider",
+    "label": "Nurse (male, all-white uniform)",
+    "source": "rocketbox",
+    "avatar": "Professions/Medical_Male_01",
+    "variantOf": null,
+    "props": [],
+    "files": {
+      "1024": "assets/models/provider_nurse_m01/provider_nurse_m01_1024.glb",
+      "2048": "assets/models/provider_nurse_m01/provider_nurse_m01_2048.glb"
+    },
+    "sizesMB": {
+      "1024": 6.27,
+      "2048": 12.12
+    },
+    "height_m": 1.806,
+    "clips": {
+      "idle": {
+        "frames": 351,
+        "seconds": 11.667,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.012
+      },
+      "walk_alt": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.348
+      },
+      "walk_fast": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.495
+      },
+      "look_around": {
+        "frames": 140,
+        "seconds": 4.633,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 484,
+        "seconds": 16.1,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 127,
+        "seconds": 4.2,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.0,
+            "z": -0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.003,
+            "z": 0.649,
+            "facing": -1.575
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 103,
+        "seconds": 3.4,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.254,
+            "z": 1.202,
+            "facing": 0.004
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 88,
+        "seconds": 2.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": -0.003,
+            "z": -0.462,
+            "facing": 0.004
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 76,
+        "seconds": 2.5,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": 0.016,
+            "z": -0.038,
+            "facing": 0.0
+          }
+        }
+      }
+    }
+  },
+  "provider_surgeon_f01": {
+    "role": "provider",
+    "label": "Surgeon (female, green scrubs + cap) - variant of the nurse model",
+    "source": "rocketbox",
+    "avatar": "Professions/Medical_Female_01",
+    "variantOf": "provider_nurse_f01",
+    "props": [
+      "surgical_cap"
+    ],
+    "files": {
+      "1024": "assets/models/provider_surgeon_f01/provider_surgeon_f01_1024.glb",
+      "2048": "assets/models/provider_surgeon_f01/provider_surgeon_f01_2048.glb"
+    },
+    "sizesMB": {
+      "1024": 5.99,
+      "2048": 14.41
+    },
+    "height_m": 1.739,
+    "clips": {
+      "idle": {
+        "frames": 467,
+        "seconds": 15.533,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.214
+      },
+      "walk_alt": {
+        "frames": 38,
+        "seconds": 1.233,
+        "speed_mps": 1.322
+      },
+      "walk_fast": {
+        "frames": 32,
+        "seconds": 1.033,
+        "speed_mps": 1.53
+      },
+      "look_around": {
+        "frames": 135,
+        "seconds": 4.467,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 365,
+        "seconds": 12.133,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 150,
+        "seconds": 4.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": 0.037,
+            "z": 0.656,
+            "facing": -1.675
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 153,
+        "seconds": 5.067,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": -0.124,
+            "z": 1.039,
+            "facing": 0.0
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 148,
+        "seconds": 4.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.013,
+            "z": -0.45,
+            "facing": -0.101
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 101,
+        "seconds": 3.333,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.0,
+            "z": -0.053,
+            "facing": -0.0
+          }
+        }
+      }
+    }
+  },
+  "provider_surgeon_m01": {
+    "role": "provider",
+    "label": "Surgeon (male, green scrubs, cap + mask)",
+    "source": "rocketbox",
+    "avatar": "Professions/Medical_Male_04",
+    "variantOf": null,
+    "props": [],
+    "files": {
+      "1024": "assets/models/provider_surgeon_m01/provider_surgeon_m01_1024.glb",
+      "2048": "assets/models/provider_surgeon_m01/provider_surgeon_m01_2048.glb"
+    },
+    "sizesMB": {
+      "1024": 5.51,
+      "2048": 14.34
+    },
+    "height_m": 1.82,
+    "clips": {
+      "idle": {
+        "frames": 351,
+        "seconds": 11.667,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.012
+      },
+      "walk_alt": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.348
+      },
+      "walk_fast": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.495
+      },
+      "look_around": {
+        "frames": 140,
+        "seconds": 4.633,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 484,
+        "seconds": 16.1,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 127,
+        "seconds": 4.2,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.0,
+            "z": -0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.003,
+            "z": 0.649,
+            "facing": -1.575
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 103,
+        "seconds": 3.4,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.254,
+            "z": 1.202,
+            "facing": 0.004
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 88,
+        "seconds": 2.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": -0.003,
+            "z": -0.462,
+            "facing": 0.004
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 76,
+        "seconds": 2.5,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": 0.016,
+            "z": -0.038,
+            "facing": 0.0
+          }
+        }
+      }
+    }
+  },
+  "ems_paramedic_f01": {
+    "role": "ems",
+    "label": "Paramedic (female, EMS uniform)",
+    "source": "rocketbox",
+    "avatar": "Professions/Medical_Female_03",
+    "variantOf": null,
+    "props": [],
+    "files": {
+      "1024": "assets/models/ems_paramedic_f01/ems_paramedic_f01_1024.glb"
+    },
+    "sizesMB": {
+      "1024": 6.33
+    },
+    "height_m": 1.734,
+    "clips": {
+      "idle": {
+        "frames": 467,
+        "seconds": 15.533,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.214
+      },
+      "walk_alt": {
+        "frames": 38,
+        "seconds": 1.233,
+        "speed_mps": 1.322
+      },
+      "walk_fast": {
+        "frames": 32,
+        "seconds": 1.033,
+        "speed_mps": 1.53
+      },
+      "look_around": {
+        "frames": 135,
+        "seconds": 4.467,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 365,
+        "seconds": 12.133,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 150,
+        "seconds": 4.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": 0.037,
+            "z": 0.656,
+            "facing": -1.675
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 153,
+        "seconds": 5.067,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": -0.124,
+            "z": 1.039,
+            "facing": 0.0
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 148,
+        "seconds": 4.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.013,
+            "z": -0.45,
+            "facing": -0.101
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 101,
+        "seconds": 3.333,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.0,
+            "z": -0.053,
+            "facing": -0.0
+          }
+        }
+      }
+    }
+  },
+  "ems_paramedic_m01": {
+    "role": "ems",
+    "label": "Paramedic (male, EMS uniform)",
+    "source": "rocketbox",
+    "avatar": "Professions/Medical_Male_02",
+    "variantOf": null,
+    "props": [],
+    "files": {
+      "1024": "assets/models/ems_paramedic_m01/ems_paramedic_m01_1024.glb"
+    },
+    "sizesMB": {
+      "1024": 6.19
+    },
+    "height_m": 1.831,
+    "clips": {
+      "idle": {
+        "frames": 351,
+        "seconds": 11.667,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.012
+      },
+      "walk_alt": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.348
+      },
+      "walk_fast": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.495
+      },
+      "look_around": {
+        "frames": 140,
+        "seconds": 4.633,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 484,
+        "seconds": 16.1,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 127,
+        "seconds": 4.2,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.0,
+            "z": -0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.003,
+            "z": 0.649,
+            "facing": -1.575
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 103,
+        "seconds": 3.4,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.254,
+            "z": 1.202,
+            "facing": 0.004
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 88,
+        "seconds": 2.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": -0.003,
+            "z": -0.462,
+            "facing": 0.004
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 76,
+        "seconds": 2.5,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": 0.016,
+            "z": -0.038,
+            "facing": 0.0
+          }
+        }
+      }
+    }
+  },
+  "transport_tech_f01": {
+    "role": "transport",
+    "label": "Patient transporter (female, navy scrubs) - variant of the nurse model",
+    "source": "rocketbox",
+    "avatar": "Professions/Medical_Female_01",
+    "variantOf": "provider_nurse_f01",
+    "props": [],
+    "files": {
+      "1024": "assets/models/transport_tech_f01/transport_tech_f01_1024.glb"
+    },
+    "sizesMB": {
+      "1024": 5.99
+    },
+    "height_m": 1.739,
+    "clips": {
+      "idle": {
+        "frames": 467,
+        "seconds": 15.533,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.214
+      },
+      "walk_alt": {
+        "frames": 38,
+        "seconds": 1.233,
+        "speed_mps": 1.322
+      },
+      "walk_fast": {
+        "frames": 32,
+        "seconds": 1.033,
+        "speed_mps": 1.53
+      },
+      "look_around": {
+        "frames": 135,
+        "seconds": 4.467,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 365,
+        "seconds": 12.133,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 150,
+        "seconds": 4.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": 0.037,
+            "z": 0.656,
+            "facing": -1.675
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 153,
+        "seconds": 5.067,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": -0.124,
+            "z": 1.039,
+            "facing": 0.0
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 148,
+        "seconds": 4.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.013,
+            "z": -0.45,
+            "facing": -0.101
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 101,
+        "seconds": 3.333,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.0,
+            "z": -0.053,
+            "facing": -0.0
+          }
+        }
+      }
+    }
+  },
+  "transport_tech_m01": {
+    "role": "transport",
+    "label": "Patient transporter (male, navy scrubs) - variant of the surgeon model, cap+mask removed",
+    "source": "rocketbox",
+    "avatar": "Professions/Medical_Male_04",
+    "variantOf": "provider_surgeon_m01",
+    "props": [],
+    "files": {
+      "1024": "assets/models/transport_tech_m01/transport_tech_m01_1024.glb"
+    },
+    "sizesMB": {
+      "1024": 4.22
+    },
+    "height_m": 1.814,
+    "clips": {
+      "idle": {
+        "frames": 351,
+        "seconds": 11.667,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.012
+      },
+      "walk_alt": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.348
+      },
+      "walk_fast": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.495
+      },
+      "look_around": {
+        "frames": 140,
+        "seconds": 4.633,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 484,
+        "seconds": 16.1,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 127,
+        "seconds": 4.2,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.0,
+            "z": -0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.003,
+            "z": 0.649,
+            "facing": -1.575
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 103,
+        "seconds": 3.4,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.254,
+            "z": 1.202,
+            "facing": 0.004
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 88,
+        "seconds": 2.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": -0.003,
+            "z": -0.462,
+            "facing": 0.004
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 76,
+        "seconds": 2.5,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": 0.016,
+            "z": -0.038,
+            "facing": 0.0
+          }
+        }
+      }
+    }
+  },
+  "security_f01": {
+    "role": "security",
+    "label": "Security officer (female)",
+    "source": "rocketbox",
+    "avatar": "Professions/Security_Female_01",
+    "variantOf": null,
+    "props": [],
+    "files": {
+      "1024": "assets/models/security_f01/security_f01_1024.glb"
+    },
+    "sizesMB": {
+      "1024": 6.31
+    },
+    "height_m": 1.739,
+    "clips": {
+      "idle": {
+        "frames": 467,
+        "seconds": 15.533,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.214
+      },
+      "walk_alt": {
+        "frames": 38,
+        "seconds": 1.233,
+        "speed_mps": 1.322
+      },
+      "walk_fast": {
+        "frames": 32,
+        "seconds": 1.033,
+        "speed_mps": 1.53
+      },
+      "look_around": {
+        "frames": 135,
+        "seconds": 4.467,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 365,
+        "seconds": 12.133,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 150,
+        "seconds": 4.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": 0.037,
+            "z": 0.656,
+            "facing": -1.675
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 153,
+        "seconds": 5.067,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": -0.124,
+            "z": 1.039,
+            "facing": 0.0
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 148,
+        "seconds": 4.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.013,
+            "z": -0.45,
+            "facing": -0.101
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 101,
+        "seconds": 3.333,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.0,
+            "z": -0.053,
+            "facing": -0.0
+          }
+        }
+      }
+    }
+  },
+  "security_m01": {
+    "role": "security",
+    "label": "Security officer (male)",
+    "source": "rocketbox",
+    "avatar": "Professions/Security_Male_01",
+    "variantOf": null,
+    "props": [],
+    "files": {
+      "1024": "assets/models/security_m01/security_m01_1024.glb"
+    },
+    "sizesMB": {
+      "1024": 4.72
+    },
+    "height_m": 1.832,
+    "clips": {
+      "idle": {
+        "frames": 351,
+        "seconds": 11.667,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.012
+      },
+      "walk_alt": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.348
+      },
+      "walk_fast": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.495
+      },
+      "look_around": {
+        "frames": 140,
+        "seconds": 4.633,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 484,
+        "seconds": 16.1,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 127,
+        "seconds": 4.2,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.0,
+            "z": -0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.003,
+            "z": 0.649,
+            "facing": -1.575
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 103,
+        "seconds": 3.4,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.254,
+            "z": 1.202,
+            "facing": 0.004
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 88,
+        "seconds": 2.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": -0.003,
+            "z": -0.462,
+            "facing": 0.004
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 76,
+        "seconds": 2.5,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": 0.016,
+            "z": -0.038,
+            "facing": 0.0
+          }
+        }
+      }
+    }
+  },
+  "registration_clerk_f01": {
+    "role": "registration",
+    "label": "Registration clerk (female, blazer)",
+    "source": "rocketbox",
+    "avatar": "Professions/Business_Female_02",
+    "variantOf": null,
+    "props": [],
+    "files": {
+      "1024": "assets/models/registration_clerk_f01/registration_clerk_f01_1024.glb"
+    },
+    "sizesMB": {
+      "1024": 7.57
+    },
+    "height_m": 1.729,
+    "clips": {
+      "idle": {
+        "frames": 467,
+        "seconds": 15.533,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.214
+      },
+      "walk_alt": {
+        "frames": 38,
+        "seconds": 1.233,
+        "speed_mps": 1.322
+      },
+      "walk_fast": {
+        "frames": 32,
+        "seconds": 1.033,
+        "speed_mps": 1.53
+      },
+      "look_around": {
+        "frames": 135,
+        "seconds": 4.467,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 365,
+        "seconds": 12.133,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 150,
+        "seconds": 4.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": 0.037,
+            "z": 0.656,
+            "facing": -1.675
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 153,
+        "seconds": 5.067,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": -0.124,
+            "z": 1.039,
+            "facing": 0.0
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 148,
+        "seconds": 4.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.013,
+            "z": -0.45,
+            "facing": -0.101
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 101,
+        "seconds": 3.333,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.0,
+            "z": -0.053,
+            "facing": -0.0
+          }
+        }
+      }
+    }
+  },
+  "registration_clerk_m01": {
+    "role": "registration",
+    "label": "Registration clerk (male, shirt + tie-less)",
+    "source": "rocketbox",
+    "avatar": "Professions/Business_Male_06",
+    "variantOf": null,
+    "props": [],
+    "files": {
+      "1024": "assets/models/registration_clerk_m01/registration_clerk_m01_1024.glb"
+    },
+    "sizesMB": {
+      "1024": 3.99
+    },
+    "height_m": 1.81,
+    "clips": {
+      "idle": {
+        "frames": 351,
+        "seconds": 11.667,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.012
+      },
+      "walk_alt": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.348
+      },
+      "walk_fast": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.495
+      },
+      "look_around": {
+        "frames": 140,
+        "seconds": 4.633,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 484,
+        "seconds": 16.1,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 127,
+        "seconds": 4.2,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.0,
+            "z": -0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.003,
+            "z": 0.649,
+            "facing": -1.575
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 103,
+        "seconds": 3.4,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.254,
+            "z": 1.202,
+            "facing": 0.004
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 88,
+        "seconds": 2.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": -0.003,
+            "z": -0.462,
+            "facing": 0.004
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 76,
+        "seconds": 2.5,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": 0.016,
+            "z": -0.038,
+            "facing": 0.0
+          }
+        }
+      }
+    }
+  },
+  "patient_adult_f01": {
+    "role": "patient",
+    "label": "Patient (female adult, everyday clothes)",
+    "source": "rocketbox",
+    "avatar": "Adults/Female_Adult_02",
+    "variantOf": null,
+    "props": [],
+    "files": {
+      "1024": "assets/models/patient_adult_f01/patient_adult_f01_1024.glb"
+    },
+    "sizesMB": {
+      "1024": 6.65
+    },
+    "height_m": 1.735,
+    "clips": {
+      "idle": {
+        "frames": 467,
+        "seconds": 15.533,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.214
+      },
+      "walk_alt": {
+        "frames": 38,
+        "seconds": 1.233,
+        "speed_mps": 1.322
+      },
+      "walk_fast": {
+        "frames": 32,
+        "seconds": 1.033,
+        "speed_mps": 1.53
+      },
+      "look_around": {
+        "frames": 135,
+        "seconds": 4.467,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 365,
+        "seconds": 12.133,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 150,
+        "seconds": 4.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": 0.037,
+            "z": 0.656,
+            "facing": -1.675
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 153,
+        "seconds": 5.067,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": -0.124,
+            "z": 1.039,
+            "facing": 0.0
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 148,
+        "seconds": 4.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.013,
+            "z": -0.45,
+            "facing": -0.101
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 101,
+        "seconds": 3.333,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.0,
+            "z": -0.053,
+            "facing": -0.0
+          }
+        }
+      },
+      "walk_slow": {
+        "frames": 46,
+        "seconds": 1.5,
+        "speed_mps": 0.887
+      },
+      "walk_tired": {
+        "frames": 32,
+        "seconds": 1.033,
+        "speed_mps": 1.305
+      },
+      "lie_down_bed": {
+        "frames": 126,
+        "seconds": 4.167,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": 0.032
+          },
+          "end": {
+            "x": -0.008,
+            "z": -0.713,
+            "facing": 1.654
+          }
+        }
+      },
+      "lie_idle": {
+        "frames": 120,
+        "seconds": 3.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.008,
+            "z": -0.713,
+            "facing": 1.654
+          },
+          "end": {
+            "x": -0.008,
+            "z": -0.713,
+            "facing": 1.654
+          }
+        }
+      },
+      "get_up_bed": {
+        "frames": 126,
+        "seconds": 4.167,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.008,
+            "z": -0.713,
+            "facing": 1.654
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": 0.032
+          }
+        }
+      }
+    }
+  },
+  "patient_adult_m01": {
+    "role": "patient",
+    "label": "Patient (male adult, everyday clothes)",
+    "source": "rocketbox",
+    "avatar": "Adults/Male_Adult_13",
+    "variantOf": null,
+    "props": [],
+    "files": {
+      "1024": "assets/models/patient_adult_m01/patient_adult_m01_1024.glb"
+    },
+    "sizesMB": {
+      "1024": 4.89
+    },
+    "height_m": 1.806,
+    "clips": {
+      "idle": {
+        "frames": 351,
+        "seconds": 11.667,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.012
+      },
+      "walk_alt": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.348
+      },
+      "walk_fast": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.495
+      },
+      "look_around": {
+        "frames": 140,
+        "seconds": 4.633,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 484,
+        "seconds": 16.1,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 127,
+        "seconds": 4.2,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.0,
+            "z": -0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.003,
+            "z": 0.649,
+            "facing": -1.575
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 103,
+        "seconds": 3.4,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.254,
+            "z": 1.202,
+            "facing": 0.004
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 88,
+        "seconds": 2.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": -0.003,
+            "z": -0.462,
+            "facing": 0.004
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 76,
+        "seconds": 2.5,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": 0.016,
+            "z": -0.038,
+            "facing": 0.0
+          }
+        }
+      },
+      "walk_slow": {
+        "frames": 45,
+        "seconds": 1.467,
+        "speed_mps": 0.821
+      },
+      "walk_tired": {
+        "frames": 77,
+        "seconds": 2.533,
+        "speed_mps": 0.713
+      },
+      "lie_down_bed": {
+        "frames": 126,
+        "seconds": 4.167,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": -0.005
+          },
+          "end": {
+            "x": 0.001,
+            "z": -0.721,
+            "facing": 1.603
+          }
+        }
+      },
+      "lie_idle": {
+        "frames": 120,
+        "seconds": 3.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.001,
+            "z": -0.721,
+            "facing": 1.603
+          },
+          "end": {
+            "x": 0.001,
+            "z": -0.721,
+            "facing": 1.603
+          }
+        }
+      },
+      "get_up_bed": {
+        "frames": 126,
+        "seconds": 4.167,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.001,
+            "z": -0.721,
+            "facing": 1.603
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": -0.005
+          }
+        }
+      }
+    }
+  },
+  "radiology_tech_f01": {
+    "role": "radiology",
+    "label": "Radiologic technologist (female, wine scrubs) - variant of the nurse model",
+    "source": "rocketbox",
+    "avatar": "Professions/Medical_Female_01",
+    "variantOf": "provider_nurse_f01",
+    "props": [],
+    "files": {
+      "1024": "assets/models/radiology_tech_f01/radiology_tech_f01_1024.glb"
+    },
+    "sizesMB": {
+      "1024": 5.99
+    },
+    "height_m": 1.739,
+    "clips": {
+      "idle": {
+        "frames": 467,
+        "seconds": 15.533,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.214
+      },
+      "walk_alt": {
+        "frames": 38,
+        "seconds": 1.233,
+        "speed_mps": 1.322
+      },
+      "walk_fast": {
+        "frames": 32,
+        "seconds": 1.033,
+        "speed_mps": 1.53
+      },
+      "look_around": {
+        "frames": 135,
+        "seconds": 4.467,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 365,
+        "seconds": 12.133,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 150,
+        "seconds": 4.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": 0.037,
+            "z": 0.656,
+            "facing": -1.675
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 153,
+        "seconds": 5.067,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": -0.124,
+            "z": 1.039,
+            "facing": 0.0
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 148,
+        "seconds": 4.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.013,
+            "z": -0.45,
+            "facing": -0.101
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 101,
+        "seconds": 3.333,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.0,
+            "z": -0.053,
+            "facing": -0.0
+          }
+        }
+      }
+    }
+  },
+  "radiology_tech_m01": {
+    "role": "radiology",
+    "label": "Radiologic technologist (male, wine scrubs) - variant of the surgeon model, cap+mask removed",
+    "source": "rocketbox",
+    "avatar": "Professions/Medical_Male_04",
+    "variantOf": "provider_surgeon_m01",
+    "props": [],
+    "files": {
+      "1024": "assets/models/radiology_tech_m01/radiology_tech_m01_1024.glb"
+    },
+    "sizesMB": {
+      "1024": 4.22
+    },
+    "height_m": 1.814,
+    "clips": {
+      "idle": {
+        "frames": 351,
+        "seconds": 11.667,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.012
+      },
+      "walk_alt": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.348
+      },
+      "walk_fast": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.495
+      },
+      "look_around": {
+        "frames": 140,
+        "seconds": 4.633,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 484,
+        "seconds": 16.1,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 127,
+        "seconds": 4.2,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.0,
+            "z": -0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.003,
+            "z": 0.649,
+            "facing": -1.575
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 103,
+        "seconds": 3.4,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.254,
+            "z": 1.202,
+            "facing": 0.004
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 88,
+        "seconds": 2.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": -0.003,
+            "z": -0.462,
+            "facing": 0.004
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 76,
+        "seconds": 2.5,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": 0.016,
+            "z": -0.038,
+            "facing": 0.0
+          }
+        }
+      }
+    }
+  },
+  "patient_older_f01": {
+    "role": "patient",
+    "label": "Older patient (female, cardigan) - Female_Adult_09 with grey hair",
+    "source": "rocketbox",
+    "avatar": "Adults/Female_Adult_09",
+    "variantOf": null,
+    "props": [],
+    "files": {
+      "1024": "assets/models/patient_older_f01/patient_older_f01_1024.glb"
+    },
+    "sizesMB": {
+      "1024": 6.8
+    },
+    "height_m": 1.735,
+    "clips": {
+      "idle": {
+        "frames": 467,
+        "seconds": 15.533,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.214
+      },
+      "walk_alt": {
+        "frames": 38,
+        "seconds": 1.233,
+        "speed_mps": 1.322
+      },
+      "walk_fast": {
+        "frames": 32,
+        "seconds": 1.033,
+        "speed_mps": 1.53
+      },
+      "look_around": {
+        "frames": 135,
+        "seconds": 4.467,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 365,
+        "seconds": 12.133,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 150,
+        "seconds": 4.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": 0.037,
+            "z": 0.656,
+            "facing": -1.675
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 153,
+        "seconds": 5.067,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": -0.124,
+            "z": 1.039,
+            "facing": 0.0
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 148,
+        "seconds": 4.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.013,
+            "z": -0.45,
+            "facing": -0.101
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 101,
+        "seconds": 3.333,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.0,
+            "z": -0.053,
+            "facing": -0.0
+          }
+        }
+      },
+      "walk_slow": {
+        "frames": 46,
+        "seconds": 1.5,
+        "speed_mps": 0.887
+      },
+      "walk_tired": {
+        "frames": 32,
+        "seconds": 1.033,
+        "speed_mps": 1.305
+      },
+      "lie_down_bed": {
+        "frames": 126,
+        "seconds": 4.167,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": 0.032
+          },
+          "end": {
+            "x": -0.008,
+            "z": -0.713,
+            "facing": 1.654
+          }
+        }
+      },
+      "lie_idle": {
+        "frames": 120,
+        "seconds": 3.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.008,
+            "z": -0.713,
+            "facing": 1.654
+          },
+          "end": {
+            "x": -0.008,
+            "z": -0.713,
+            "facing": 1.654
+          }
+        }
+      },
+      "get_up_bed": {
+        "frames": 126,
+        "seconds": 4.167,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.008,
+            "z": -0.713,
+            "facing": 1.654
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": 0.032
+          }
+        }
+      }
+    }
+  },
+  "patient_older_f02": {
+    "role": "patient",
+    "label": "Older patient (female, wrap cardigan) - Female_Adult_14 with grey hair",
+    "source": "rocketbox",
+    "avatar": "Adults/Female_Adult_14",
+    "variantOf": null,
+    "props": [],
+    "files": {
+      "1024": "assets/models/patient_older_f02/patient_older_f02_1024.glb"
+    },
+    "sizesMB": {
+      "1024": 7.22
+    },
+    "height_m": 1.744,
+    "clips": {
+      "idle": {
+        "frames": 467,
+        "seconds": 15.533,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.214
+      },
+      "walk_alt": {
+        "frames": 38,
+        "seconds": 1.233,
+        "speed_mps": 1.322
+      },
+      "walk_fast": {
+        "frames": 32,
+        "seconds": 1.033,
+        "speed_mps": 1.53
+      },
+      "look_around": {
+        "frames": 135,
+        "seconds": 4.467,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 365,
+        "seconds": 12.133,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 150,
+        "seconds": 4.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": 0.037,
+            "z": 0.656,
+            "facing": -1.675
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 153,
+        "seconds": 5.067,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": -0.124,
+            "z": 1.039,
+            "facing": 0.0
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 148,
+        "seconds": 4.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.013,
+            "z": -0.45,
+            "facing": -0.101
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 101,
+        "seconds": 3.333,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.0,
+            "z": -0.053,
+            "facing": -0.0
+          }
+        }
+      },
+      "walk_slow": {
+        "frames": 46,
+        "seconds": 1.5,
+        "speed_mps": 0.887
+      },
+      "walk_tired": {
+        "frames": 32,
+        "seconds": 1.033,
+        "speed_mps": 1.305
+      },
+      "lie_down_bed": {
+        "frames": 126,
+        "seconds": 4.167,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": 0.032
+          },
+          "end": {
+            "x": -0.008,
+            "z": -0.713,
+            "facing": 1.654
+          }
+        }
+      },
+      "lie_idle": {
+        "frames": 120,
+        "seconds": 3.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.008,
+            "z": -0.713,
+            "facing": 1.654
+          },
+          "end": {
+            "x": -0.008,
+            "z": -0.713,
+            "facing": 1.654
+          }
+        }
+      },
+      "get_up_bed": {
+        "frames": 126,
+        "seconds": 4.167,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.008,
+            "z": -0.713,
+            "facing": 1.654
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": 0.032
+          }
+        }
+      }
+    }
+  },
+  "patient_older_m01": {
+    "role": "patient",
+    "label": "Older patient (male, white hair, blazer)",
+    "source": "rocketbox",
+    "avatar": "Adults/Male_Adult_03",
+    "variantOf": null,
+    "props": [],
+    "files": {
+      "1024": "assets/models/patient_older_m01/patient_older_m01_1024.glb"
+    },
+    "sizesMB": {
+      "1024": 6.16
+    },
+    "height_m": 1.807,
+    "clips": {
+      "idle": {
+        "frames": 351,
+        "seconds": 11.667,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.012
+      },
+      "walk_alt": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.348
+      },
+      "walk_fast": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.495
+      },
+      "look_around": {
+        "frames": 140,
+        "seconds": 4.633,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 484,
+        "seconds": 16.1,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 127,
+        "seconds": 4.2,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.0,
+            "z": -0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.003,
+            "z": 0.649,
+            "facing": -1.575
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 103,
+        "seconds": 3.4,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.254,
+            "z": 1.202,
+            "facing": 0.004
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 88,
+        "seconds": 2.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": -0.003,
+            "z": -0.462,
+            "facing": 0.004
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 76,
+        "seconds": 2.5,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": 0.016,
+            "z": -0.038,
+            "facing": 0.0
+          }
+        }
+      },
+      "walk_slow": {
+        "frames": 45,
+        "seconds": 1.467,
+        "speed_mps": 0.821
+      },
+      "walk_tired": {
+        "frames": 77,
+        "seconds": 2.533,
+        "speed_mps": 0.713
+      },
+      "lie_down_bed": {
+        "frames": 126,
+        "seconds": 4.167,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": -0.005
+          },
+          "end": {
+            "x": 0.001,
+            "z": -0.721,
+            "facing": 1.603
+          }
+        }
+      },
+      "lie_idle": {
+        "frames": 120,
+        "seconds": 3.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.001,
+            "z": -0.721,
+            "facing": 1.603
+          },
+          "end": {
+            "x": 0.001,
+            "z": -0.721,
+            "facing": 1.603
+          }
+        }
+      },
+      "get_up_bed": {
+        "frames": 126,
+        "seconds": 4.167,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.001,
+            "z": -0.721,
+            "facing": 1.603
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": -0.005
+          }
+        }
+      }
+    }
+  },
+  "patient_older_m02": {
+    "role": "patient",
+    "label": "Older patient (male, grey beard, vest)",
+    "source": "rocketbox",
+    "avatar": "Adults/Male_Adult_05",
+    "variantOf": null,
+    "props": [],
+    "files": {
+      "1024": "assets/models/patient_older_m02/patient_older_m02_1024.glb"
+    },
+    "sizesMB": {
+      "1024": 6.92
+    },
+    "height_m": 1.812,
+    "clips": {
+      "idle": {
+        "frames": 351,
+        "seconds": 11.667,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.012
+      },
+      "walk_alt": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.348
+      },
+      "walk_fast": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.495
+      },
+      "look_around": {
+        "frames": 140,
+        "seconds": 4.633,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 484,
+        "seconds": 16.1,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 127,
+        "seconds": 4.2,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.0,
+            "z": -0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.003,
+            "z": 0.649,
+            "facing": -1.575
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 103,
+        "seconds": 3.4,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.254,
+            "z": 1.202,
+            "facing": 0.004
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 88,
+        "seconds": 2.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": -0.003,
+            "z": -0.462,
+            "facing": 0.004
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 76,
+        "seconds": 2.5,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": 0.016,
+            "z": -0.038,
+            "facing": 0.0
+          }
+        }
+      },
+      "walk_slow": {
+        "frames": 45,
+        "seconds": 1.467,
+        "speed_mps": 0.821
+      },
+      "walk_tired": {
+        "frames": 77,
+        "seconds": 2.533,
+        "speed_mps": 0.713
+      },
+      "lie_down_bed": {
+        "frames": 126,
+        "seconds": 4.167,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": -0.005
+          },
+          "end": {
+            "x": 0.001,
+            "z": -0.721,
+            "facing": 1.603
+          }
+        }
+      },
+      "lie_idle": {
+        "frames": 120,
+        "seconds": 3.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.001,
+            "z": -0.721,
+            "facing": 1.603
+          },
+          "end": {
+            "x": 0.001,
+            "z": -0.721,
+            "facing": 1.603
+          }
+        }
+      },
+      "get_up_bed": {
+        "frames": 126,
+        "seconds": 4.167,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.001,
+            "z": -0.721,
+            "facing": 1.603
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": -0.005
+          }
+        }
+      }
+    }
+  },
+  "patient_older_m03": {
+    "role": "patient",
+    "label": "Older patient (male, balding, grey shirt)",
+    "source": "rocketbox",
+    "avatar": "Adults/Male_Adult_14",
+    "variantOf": null,
+    "props": [],
+    "files": {
+      "1024": "assets/models/patient_older_m03/patient_older_m03_1024.glb"
+    },
+    "sizesMB": {
+      "1024": 4.87
+    },
+    "height_m": 1.796,
+    "clips": {
+      "idle": {
+        "frames": 351,
+        "seconds": 11.667,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.012
+      },
+      "walk_alt": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.348
+      },
+      "walk_fast": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.495
+      },
+      "look_around": {
+        "frames": 140,
+        "seconds": 4.633,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 484,
+        "seconds": 16.1,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 127,
+        "seconds": 4.2,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.0,
+            "z": -0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.003,
+            "z": 0.649,
+            "facing": -1.575
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 103,
+        "seconds": 3.4,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.254,
+            "z": 1.202,
+            "facing": 0.004
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 88,
+        "seconds": 2.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": -0.003,
+            "z": -0.462,
+            "facing": 0.004
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 76,
+        "seconds": 2.5,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": 0.016,
+            "z": -0.038,
+            "facing": 0.0
+          }
+        }
+      },
+      "walk_slow": {
+        "frames": 45,
+        "seconds": 1.467,
+        "speed_mps": 0.821
+      },
+      "walk_tired": {
+        "frames": 77,
+        "seconds": 2.533,
+        "speed_mps": 0.713
+      },
+      "lie_down_bed": {
+        "frames": 126,
+        "seconds": 4.167,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": -0.005
+          },
+          "end": {
+            "x": 0.001,
+            "z": -0.721,
+            "facing": 1.603
+          }
+        }
+      },
+      "lie_idle": {
+        "frames": 120,
+        "seconds": 3.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.001,
+            "z": -0.721,
+            "facing": 1.603
+          },
+          "end": {
+            "x": 0.001,
+            "z": -0.721,
+            "facing": 1.603
+          }
+        }
+      },
+      "get_up_bed": {
+        "frames": 126,
+        "seconds": 4.167,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.001,
+            "z": -0.721,
+            "facing": 1.603
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": -0.005
+          }
+        }
+      }
+    }
+  },
+  "visitor_adult_f01": {
+    "role": "visitor",
+    "label": "Visitor / caretaker (female, brown dress)",
+    "source": "rocketbox",
+    "avatar": "Adults/Female_Adult_11",
+    "variantOf": null,
+    "props": [],
+    "files": {
+      "1024": "assets/models/visitor_adult_f01/visitor_adult_f01_1024.glb"
+    },
+    "sizesMB": {
+      "1024": 6.92
+    },
+    "height_m": 1.736,
+    "clips": {
+      "idle": {
+        "frames": 467,
+        "seconds": 15.533,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.214
+      },
+      "walk_alt": {
+        "frames": 38,
+        "seconds": 1.233,
+        "speed_mps": 1.322
+      },
+      "walk_fast": {
+        "frames": 32,
+        "seconds": 1.033,
+        "speed_mps": 1.53
+      },
+      "look_around": {
+        "frames": 135,
+        "seconds": 4.467,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 365,
+        "seconds": 12.133,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 150,
+        "seconds": 4.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": 0.037,
+            "z": 0.656,
+            "facing": -1.675
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 153,
+        "seconds": 5.067,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.038,
+            "z": 0.651,
+            "facing": -1.673
+          },
+          "end": {
+            "x": -0.124,
+            "z": 1.039,
+            "facing": 0.0
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 148,
+        "seconds": 4.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": -0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.013,
+            "z": -0.45,
+            "facing": -0.101
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 101,
+        "seconds": 3.333,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": -0.102
+          },
+          "end": {
+            "x": 0.0,
+            "z": -0.053,
+            "facing": -0.0
+          }
+        }
+      },
+      "walk_slow": {
+        "frames": 46,
+        "seconds": 1.5,
+        "speed_mps": 0.887
+      },
+      "walk_tired": {
+        "frames": 32,
+        "seconds": 1.033,
+        "speed_mps": 1.305
+      },
+      "lie_down_bed": {
+        "frames": 126,
+        "seconds": 4.167,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": 0.032
+          },
+          "end": {
+            "x": -0.008,
+            "z": -0.713,
+            "facing": 1.654
+          }
+        }
+      },
+      "lie_idle": {
+        "frames": 120,
+        "seconds": 3.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.008,
+            "z": -0.713,
+            "facing": 1.654
+          },
+          "end": {
+            "x": -0.008,
+            "z": -0.713,
+            "facing": 1.654
+          }
+        }
+      },
+      "get_up_bed": {
+        "frames": 126,
+        "seconds": 4.167,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.008,
+            "z": -0.713,
+            "facing": 1.654
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.453,
+            "facing": 0.032
+          }
+        }
+      }
+    }
+  },
+  "visitor_adult_m01": {
+    "role": "visitor",
+    "label": "Visitor / caretaker (male, denim jacket)",
+    "source": "rocketbox",
+    "avatar": "Adults/Male_Adult_12",
+    "variantOf": null,
+    "props": [],
+    "files": {
+      "1024": "assets/models/visitor_adult_m01/visitor_adult_m01_1024.glb"
+    },
+    "sizesMB": {
+      "1024": 5.07
+    },
+    "height_m": 1.807,
+    "clips": {
+      "idle": {
+        "frames": 351,
+        "seconds": 11.667,
+        "speed_mps": 0.0
+      },
+      "walk": {
+        "frames": 37,
+        "seconds": 1.2,
+        "speed_mps": 1.012
+      },
+      "walk_alt": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.348
+      },
+      "walk_fast": {
+        "frames": 33,
+        "seconds": 1.067,
+        "speed_mps": 1.495
+      },
+      "look_around": {
+        "frames": 140,
+        "seconds": 4.633,
+        "speed_mps": 0.0
+      },
+      "check_chart": {
+        "frames": 484,
+        "seconds": 16.1,
+        "speed_mps": 0.0
+      },
+      "sit_down_desk": {
+        "frames": 127,
+        "seconds": 4.2,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.0,
+            "z": -0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          }
+        }
+      },
+      "sit_idle_desk": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.003,
+            "z": 0.649,
+            "facing": -1.575
+          }
+        }
+      },
+      "stand_up_desk": {
+        "frames": 103,
+        "seconds": 3.4,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.649,
+            "facing": -1.564
+          },
+          "end": {
+            "x": -0.254,
+            "z": 1.202,
+            "facing": 0.004
+          }
+        }
+      },
+      "sit_down_chair": {
+        "frames": 88,
+        "seconds": 2.9,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": 0.0,
+            "facing": 0.0
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          }
+        }
+      },
+      "sit_idle_chair": {
+        "frames": 360,
+        "seconds": 11.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": -0.003,
+            "z": -0.462,
+            "facing": 0.004
+          }
+        }
+      },
+      "stand_up_chair": {
+        "frames": 76,
+        "seconds": 2.5,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": 0.007
+          },
+          "end": {
+            "x": 0.016,
+            "z": -0.038,
+            "facing": 0.0
+          }
+        }
+      },
+      "walk_slow": {
+        "frames": 45,
+        "seconds": 1.467,
+        "speed_mps": 0.821
+      },
+      "walk_tired": {
+        "frames": 77,
+        "seconds": 2.533,
+        "speed_mps": 0.713
+      },
+      "lie_down_bed": {
+        "frames": 126,
+        "seconds": 4.167,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": -0.005
+          },
+          "end": {
+            "x": 0.001,
+            "z": -0.721,
+            "facing": 1.603
+          }
+        }
+      },
+      "lie_idle": {
+        "frames": 120,
+        "seconds": 3.967,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.001,
+            "z": -0.721,
+            "facing": 1.603
+          },
+          "end": {
+            "x": 0.001,
+            "z": -0.721,
+            "facing": 1.603
+          }
+        }
+      },
+      "get_up_bed": {
+        "frames": 126,
+        "seconds": 4.167,
+        "speed_mps": 0.0,
+        "root": {
+          "start": {
+            "x": 0.001,
+            "z": -0.721,
+            "facing": 1.603
+          },
+          "end": {
+            "x": -0.0,
+            "z": -0.461,
+            "facing": -0.005
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>06 · Radiology, exam &amp; patient mobility</title>
+<link rel="stylesheet" href="../shared/ui.css">
+<style>
+  .label { font: 600 12px ui-sans-serif, -apple-system, "Segoe UI", sans-serif; color: #1d2730;
+    background: rgba(255,255,255,.9); border: 1px solid #d4dbe1; border-radius: 6px; padding: 3px 7px;
+    white-space: nowrap; text-align: center; line-height: 1.3; }
+  .label span { display: block; font-weight: 400; color: #5d6b77; font-size: 11px; }
+  .sign { font: 700 11px ui-sans-serif, -apple-system, sans-serif; letter-spacing: .08em; color: #fff;
+    background: #2c5d73; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; }
+  .sign.rad { background: #7a2a45; }
+  .ok { color: #1f7a4a; font-weight: 600; } .bad { color: #b3262d; font-weight: 600; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div class="hud">
+  <a class="crumb" href="../index.html">← All prototypes</a>
+  <h1>06 · Radiology, exam &amp; patient mobility</h1>
+  <div id="intro"></div>
+  <div class="stats" id="stats">Loading…</div>
+</div>
+<div class="loading" id="loading">Loading characters…</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import GUI from 'three/addons/libs/lil-gui.module.min.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { createStage, addStudioFloor } from '../shared/stage.js';
+import { loadCatalog, loadTemplate, Character, applyLook, DEFAULT_LOOK } from '../shared/characters.js';
+import { Walker, routeLine, applySpacing } from '../shared/locomotion.js';
+import { Convoy, makeWheelchair } from '../shared/transport.js';
+import { makeWalkingFrame, Cane, Companion } from '../shared/mobility.js';
+import { approachPose, SitRoutine, makeWorkstation, makeWaitingChair, makeExamChair, makeHospitalBed, bedSeat, placeAt } from '../shared/seating.js';
+import { makeCTScanner, CTRig, makeXRayRoom } from '../shared/imaging.js';
+import { Typing } from '../shared/ik.js';
+import { BodyProbe, collectColliders } from '../shared/collision.js';
+import { equipProps } from '../shared/props.js';
+
+const KEY = 'proto06-settings';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+const S = Object.assign({ mode: 'radiology', speedScale: 1, timeScale: 1, labels: true, showRoutes: false, collisionCheck: false,
+  canes: true, camera: 'overview', textures: '1024', ...DEFAULT_LOOK }, saved);
+const qs = new URLSearchParams(location.search);
+if (qs.get('mode')) S.mode = qs.get('mode');
+const BENCH = S.mode === 'bench';
+
+document.getElementById('intro').innerHTML = BENCH
+  ? 'Every patient model can <b>sit on an exam chair</b> and <b>lie down on a hospital bed</b> (sit on the edge, lift the legs, lie back, breathe, get up). Each one loops between the two.'
+  : '<b>Wheelchairs</b> pushed by a radiology tech and a caretaker, a <b>rollator</b> and a <b>walking frame</b> in physio, <b>canes</b> (one with a companion). Patients go from the waiting area to <b>X-ray</b>, <b>CT</b> (the table raises and slides into the scanner), the <b>exam chair</b> and a <b>hospital bed</b>. The CT tech works at the control desk.';
+
+const stage = createStage(document.getElementById('app'), {
+  cameraPos: BENCH ? [0, 5.2, 10.5] : [2.0, 15.5, 17.5], target: BENCH ? [0, 0.5, 1.0] : [0.0, 0.0, 0.2], fov: 42, shadowExtent: 15,
+  background: '#e9edf0', keyIntensity: 1.8,
+});
+stage.key.shadow.mapSize.set(4096, 4096);
+stage.controls.maxDistance = 45;
+addStudioFloor(stage.scene, 36);
+
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.domElement.style.cssText = 'position:fixed;inset:0;pointer-events:none';
+document.body.appendChild(labelRenderer.domElement);
+const resizeLabels = () => labelRenderer.setSize(innerWidth, innerHeight);
+addEventListener('resize', resizeLabels); resizeLabels();
+
+const env = new THREE.Group(); stage.scene.add(env);
+const furniture = new THREE.Group(); stage.scene.add(furniture);      // everything people sit/lie on or bump into
+const mat = (c, r = 0.7) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
+function box(w, h, d, m, x, y, z, parent = env) {
+  const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z);
+  b.castShadow = b.receiveShadow = true; parent.add(b); return b;
+}
+function sign(text, x, y, z, cls = '') {
+  const d = document.createElement('div'); d.className = 'sign ' + cls; d.textContent = text;
+  const o = new CSS2DObject(d); o.position.set(x, y, z); env.add(o); return o;
+}
+function floorPatch(w, d, color, x, z) {
+  const f = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat(color, 0.85)); f.rotation.x = -Math.PI / 2; f.position.set(x, 0.004, z); f.receiveShadow = true; env.add(f);
+}
+const wallM = mat(0xcfd8de), glassM = new THREE.MeshStandardMaterial({ color: 0xa9c7d6, roughness: 0.1, transparent: true, opacity: 0.35 });
+// low cut-away wall from (x0,z0) to (x1,z1), with gaps [[a,b], ...] measured along it
+function wall(x0, z0, x1, z1, gaps = [], h = 0.5) {
+  const L = Math.hypot(x1 - x0, z1 - z0), dx = (x1 - x0) / L, dz = (z1 - z0) / L;
+  let t = 0;
+  for (const [a, b] of [...gaps, [L, L]]) {
+    if (a > t) { const m = (t + a) / 2; const w = box(a - t, h, 0.15, wallM, x0 + dx * m, h / 2, z0 + dz * m); w.rotation.y = Math.atan2(dx, dz) + Math.PI / 2; }
+    t = b;
+  }
+}
+
+// ---------------------------------------------------------------- layout
+const pt = (x, z, extra) => ({ x, z, ...extra });
+const POSE = {
+  xray: { x: -7.0, z: -4.6, r: 0 },
+  ct: { x: 2.6, z: -4.8, r: 0 },
+  control: { x: 7.8, z: -4.6, r: -Math.PI / 2 },
+  examChair: { x: 4.4, z: 6.6, r: Math.PI },
+  bed: { x: 8.2, z: 6.2, r: Math.PI },
+};
+const WAIT = i => ({ x: -9.8 + i * 0.8, z: 7.0, r: Math.PI });
+const rigs = [];
+let ctRig = null, control = null;
+
+if (!BENCH) {
+  floorPatch(21.5, 3.6, 0xdfe5e9, 0, 0);                 // corridor
+  floorPatch(6.6, 5.4, 0xe7eef2, -6.9, -4.7);            // X-ray
+  floorPatch(8.8, 5.4, 0xe9eef3, 1.2, -4.7);             // CT
+  floorPatch(4.8, 5.4, 0xe3e8ec, 8.0, -4.7);             // control
+  floorPatch(8.0, 6.0, 0xe8f0ee, 6.5, 5.0);              // exam
+  floorPatch(4.6, 3.6, 0xdcebe3, -1.0, 5.6);             // physio
+  wall(-10.6, -2.0, 10.6, -2.0, [[3.6, 5.0], [11.9, 13.1], [17.7, 18.9]]);   // corridor back wall with doors
+  wall(-10.6, -7.4, 10.6, -7.4);
+  wall(-3.4, -2.0, -3.4, -7.4); wall(10.6, -2.0, 10.6, -7.4); wall(-10.6, -2.0, -10.6, -7.4);
+  // CT / control: glass window
+  wall(5.6, -2.0, 5.6, -7.4, [[1.6, 4.6]], 0.9);
+  const win = box(0.04, 1.2, 3.0, glassM, 5.6, 1.5, -5.1); win.castShadow = false;
+  wall(2.5, 2.0, 10.6, 2.0); wall(10.6, 2.0, 10.6, 8.0); wall(-10.6, 8.0, 10.6, 8.0);
+  sign('X-ray', -6.2, 2.6, -2.0, 'rad'); sign('CT', 1.9, 2.6, -2.0, 'rad'); sign('CT control', 8.1, 2.6, -2.0, 'rad');
+  sign('Waiting', -7.8, 2.0, 7.9); sign('Physio', -1.0, 2.0, 7.9); sign('Exam', 6.4, 2.0, 7.9);
+
+  furniture.add(placeAt(makeHospitalBed({ style: 'exam' }), POSE.xray));
+  env.add(placeAt(makeXRayRoom(), POSE.xray));
+  const ct = placeAt(makeCTScanner(), POSE.ct); furniture.add(ct);
+  ctRig = new CTRig(ct);
+  control = placeAt(makeWorkstation({ width: 1.6, screens: 2 }), POSE.control); furniture.add(control);
+  furniture.add(placeAt(makeExamChair(), POSE.examChair));
+  furniture.add(placeAt(makeHospitalBed({ style: 'bed' }), POSE.bed));
+  for (let i = 0; i < 6; i++) furniture.add(placeAt(makeWaitingChair(), WAIT(i)));
+}
+
+// ---------------------------------------------------------------- people
+const catalog = await loadCatalog();
+const labels = [], people = [], convoys = [], canes = [], companions = [];
+const routes = new THREE.Group(); stage.scene.add(routes);
+
+async function makeCharacter(id) {
+  const entry = catalog[id];
+  if (!entry) throw new Error('missing from catalog: ' + id);
+  const ch = new Character(await loadTemplate(entry, S.textures), entry);
+  equipProps(ch); applyLook(ch.model, S);
+  return ch;
+}
+function labelFor(ch, title, sub) {
+  const div = document.createElement('div'); div.className = 'label'; div.innerHTML = `${title}<span>${sub}</span>`;
+  const o = new CSS2DObject(div); stage.scene.add(o);
+  labels.push({ o, head: ch.bone('Bip01 Head') });
+}
+const sex = id => (/_f\d+$/.test(id) ? 'female' : 'male');
+
+async function spawnWalker(id, title, sub, route, opts = {}) {
+  const ch = await makeCharacter(id);
+  stage.scene.add(ch.root);
+  const w = new Walker(ch, route, { speed: 0.8, ...opts });
+  w.baseSpeed = w.opts.speed;
+  const p = { id, ch, walker: w, title };
+  people.push(p);
+  labelFor(ch, title, sub);
+  routes.add(routeLine(w.route, opts.color ?? 0x7a2a45));
+  return p;
+}
+
+async function spawnConvoy({ pusher, rider, vehicle, route, speed, title, sub, behind = 0.46, lean = 0.12, color, riderTitle }) {
+  const [P, R] = await Promise.all([makeCharacter(pusher), rider ? makeCharacter(rider) : null]);
+  const c = new Convoy({ scene: stage.scene, pusher: P, rider: R, vehicle, route, speed, lean, behind });
+  c.baseSpeed = speed;
+  c.walker.baseSpeed = speed;
+  labelFor(P, title, sub);
+  if (R) labelFor(R, riderTitle, `${sex(rider)} · in wheelchair`);
+  convoys.push(c);
+  routes.add(routeLine(route, color));
+  return c;
+}
+
+const lie = (pose, extra) => ({ sit: 'bed', seat: bedSeat(pose), ...extra });
+
+async function buildRadiology() {
+  // CT tech: permanently at the control desk, typing
+  const techF = await makeCharacter('radiology_tech_f01');
+  stage.scene.add(techF.root);
+  const a = approachPose(techF, POSE.control, 'desk');
+  techF.root.position.set(a.x, 0, a.z); techF.root.rotation.y = a.r;
+  const routine = new SitRoutine(techF, 'desk', { duration: Infinity, seatedStart: true, seat: POSE.control, furniture: control });
+  const typing = new Typing(techF, { ...POSE.control, ...control.userData.desk }, { lean: 0.24 });
+  people.push({ id: 'radiology_tech_f01', ch: techF, routine, typing, title: 'Radiology tech' });
+  labelFor(techF, 'Radiology tech', 'female · CT control desk');
+
+  const LOOP = [pt(-9.4, -0.85), pt(9.4, -0.85), pt(10.2, 0), pt(9.4, 0.85), pt(-9.4, 0.85), pt(-10.2, 0)];
+  const rot = (r, k) => [...r.slice(k), ...r.slice(0, k)];
+  const jobs = [
+    spawnConvoy({ pusher: 'radiology_tech_m01', rider: 'patient_older_m01', vehicle: makeWheelchair(), route: LOOP, speed: 0.95,
+      title: 'Radiology tech', sub: 'male · pushing', riderTitle: 'Patient (older)', color: 0x7a2a45 }),
+    spawnConvoy({ pusher: 'visitor_adult_f01', rider: 'patient_older_f01', vehicle: makeWheelchair(), route: rot(LOOP, 3), speed: 0.95,
+      title: 'Caretaker', sub: 'female · pushing', riderTitle: 'Patient (older)', color: 0x2a9d8f }),
+    spawnConvoy({ pusher: 'patient_older_f02', vehicle: makeWalkingFrame({ style: 'rollator' }), behind: 0.3, lean: 0.16, speed: 0.55,
+      route: [pt(-2.6, 4.3), pt(0.6, 4.3), pt(0.9, 4.75), pt(0.6, 5.2), pt(-2.6, 5.2), pt(-2.9, 4.75)], title: 'Patient (older)', sub: 'female · rollator', color: 0x3d6fb6 }),
+    spawnConvoy({ pusher: 'patient_older_m03', vehicle: makeWalkingFrame({ style: 'frame' }), behind: 0.28, lean: 0.18, speed: 0.45,
+      route: [pt(0.6, 7.0), pt(-2.6, 7.0), pt(-2.9, 6.55), pt(-2.6, 6.1), pt(0.6, 6.1), pt(0.9, 6.55)], title: 'Patient (older)', sub: 'male · walking frame', color: 0x8c6d1f }),
+    // cane + companion: waiting chair -> hospital bed in the exam room -> back
+    spawnWalker('patient_older_m02', 'Patient (older)', 'male · cane', [
+      { sit: 'chair', seat: WAIT(0), dwellTime: 9 }, pt(-8.6, 2.8), pt(5.6, 2.8),
+      lie(POSE.bed, { dwellTime: 12 }), pt(6.0, 3.5), pt(-8.0, 3.5)], { speed: 0.7, gait: 'tired', color: 0x5a3a22 }),
+    // cane: waiting -> X-ray table -> exam chair -> waiting
+    spawnWalker('patient_adult_f01', 'Patient', 'female · cane', [
+      { sit: 'chair', seat: WAIT(2), dwellTime: 7 }, pt(-8.2, 3.0), pt(-6.2, 3.0), pt(-6.2, -2.7),
+      lie(POSE.xray, { dwellTime: 8 }), pt(-6.2, -2.7), pt(-6.2, 3.1), pt(2.6, 3.1),
+      { sit: 'chair', seat: POSE.examChair, dwellTime: 8 }, pt(2.6, 3.3), pt(-8.0, 3.3)], { speed: 0.8, color: 0xb5651d }),
+    // CT patient: waiting -> CT (table rises and slides in) -> waiting
+    spawnWalker('patient_adult_m01', 'Patient', 'male · CT scan', [
+      { sit: 'chair', seat: WAIT(4), dwellTime: 6 }, pt(-6.6, 3.0), pt(1.9, 3.0), pt(1.9, -2.7),
+      lie(POSE.ct, { rig: ctRig, dwellTime: 16 }), pt(1.9, -2.7), pt(1.9, 3.2), pt(-6.6, 3.2)], { speed: 1.0, color: 0x264653 }),
+  ];
+  await Promise.all(jobs);
+  // the visitor walks beside the cane user
+  const leader = people.find(p => p.id === 'patient_older_m02');
+  const vm = await makeCharacter('visitor_adult_m01');
+  stage.scene.add(vm.root);
+  companions.push(new Companion(vm, leader.walker, { x: -0.62, z: -0.15 }));
+  labelFor(vm, 'Visitor', 'male · companion');
+  for (const id of ['patient_older_m02', 'patient_adult_f01']) {
+    const p = people.find(q => q.id === id);
+    canes.push({ p, cane: new Cane(stage.scene, p.ch, { side: id === 'patient_older_m02' ? 'L' : 'R' }) });
+  }
+}
+
+const BENCH_IDS = ['patient_older_f01', 'patient_older_f02', 'patient_older_m01', 'patient_older_m02', 'patient_older_m03', 'patient_adult_f01', 'patient_adult_m01'];
+async function buildBench() {
+  floorPatch(22, 7.5, 0xe6ecef, 0, 1.2);
+  await Promise.all(BENCH_IDS.map(async (id, i) => {
+    const x = -9 + i * 3;
+    const chair = { x: x - 0.55, z: 3.1, r: 0 }, bed = { x, z: -0.9, r: 0 };
+    furniture.add(placeAt(makeExamChair(), chair));
+    furniture.add(placeAt(makeHospitalBed({ style: 'bed' }), bed));
+    const p = await spawnWalker(id, id.includes('older') ? 'Patient (older)' : 'Patient', sex(id),
+      [pt(x + 1.0, 2.1), { sit: 'chair', seat: chair, dwellTime: 5 + (i % 3) }, pt(x + 1.0, 1.9), lie(bed, { dwellTime: 7 + (i % 2) * 2 })],
+      { speed: id.includes('older') ? 0.75 : 1.0, color: 0x7a2a45 });
+    p.walker.update(i * 1.3);   // desynchronise
+  }));
+}
+
+// ---------------------------------------------------------------- live collision check
+const probes = new Map();
+let colliders = null, probeWorst = { depth: 0 }, probeT = 0;
+function collisionCheck(dtRaw) {
+  if (!S.collisionCheck) return;
+  probeT -= dtRaw; if (probeT > 0) return; probeT = 0.1;
+  colliders ??= collectColliders(furniture, ...convoys.map(c => c.vehicle));
+  for (const p of [...people, ...convoys.filter(c => c.rider).map(c => ({ ch: c.rider, title: 'wheelchair rider' }))]) {
+    const busy = p.routine || p.walker?.sit || p.title === 'wheelchair rider';
+    if (!busy) continue;
+    let pr = probes.get(p.ch);
+    if (!pr) { pr = new BodyProbe(p.ch, colliders, { stride: 7 }); probes.set(p.ch, pr); }
+    const pos = p.ch.root.getWorldPosition(new THREE.Vector3());
+    pr.colliders = colliders.filter(c => c.obj.getWorldPosition(new THREE.Vector3()).distanceTo(pos) < 2.6);
+    pr.sample(p.title);
+    if (pr.worst.depth > (probeWorst.depth ?? 0)) probeWorst = { ...pr.worst, who: p.id ?? p.title };
+  }
+}
+
+// ---------------------------------------------------------------- UI
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
+function refresh() {
+  for (const p of people) if (p.walker) p.walker.opts.speed = p.walker.baseSpeed * S.speedScale;
+  for (const c of convoys) c.walker.opts.speed = c.baseSpeed * S.speedScale;
+  for (const { cane } of canes) cane.obj.visible = S.canes;
+  for (const l of labels) l.o.visible = S.labels;
+  labelRenderer.domElement.style.display = S.labels ? '' : 'none';
+  routes.visible = S.showRoutes;
+  save();
+}
+const gui = new GUI({ title: 'Adjust' });
+gui.add(S, 'mode', { 'Radiology & mobility': 'radiology', 'Patient bench (chair + bed, all patients)': 'bench' }).name('scene')
+  .onChange(() => { save(); location.search = ''; location.reload(); });
+const fP = gui.addFolder('People');
+fP.add(S, 'speedScale', 0.5, 1.6, 0.01).name('walking speed ×').onChange(refresh);
+fP.add(S, 'canes').name('show canes').onChange(refresh);
+fP.add(S, 'collisionCheck').name('body vs furniture check').onChange(v => { probeWorst = { depth: 0 }; probes.forEach(p => p.reset()); });
+const fV = gui.addFolder('View');
+fV.add(S, 'timeScale', 0.1, 3, 0.05).name('sim time ×');
+const CAMS = BENCH ? { Overview: 'overview', Free: 'free', 'Beds close-up': 'beds' }
+  : { Overview: 'overview', Free: 'free', 'CT room': 'ct', 'X-ray': 'xray', 'Exam room': 'exam', 'Waiting & physio': 'waiting', 'Follow CT patient': 'follow:patient_adult_m01', 'Follow cane + companion': 'follow:patient_older_m02' };
+if (!Object.values(CAMS).includes(S.camera)) S.camera = 'overview';
+fV.add(S, 'camera', CAMS).onChange(v => { aim(v); save(); });
+fV.add(S, 'labels').name('name labels').onChange(refresh);
+fV.add(S, 'showRoutes').name('show routes').onChange(refresh);
+const fL = gui.addFolder('Look (materials)');
+const relook = () => { people.forEach(p => applyLook(p.ch.model, S)); convoys.forEach(c => [c.pusher, c.rider].forEach(ch => ch && applyLook(ch.model, S))); save(); };
+fL.add(S, 'roughnessScale', 0.4, 1.6, 0.01).name('roughness ×').onChange(relook);
+fL.add(S, 'envIntensity', 0, 2, 0.05).name('reflections').onChange(relook);
+fL.close();
+gui.add({ copy() {
+  navigator.clipboard?.writeText(JSON.stringify(S, null, 2));
+  const t = document.getElementById('toast');
+  t.textContent = 'Settings copied - paste them to Claude to make them the default';
+  t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2600);
+} }, 'copy').name('📋 Copy settings');
+gui.add({ reset() { try { localStorage.removeItem(KEY); } catch {} location.reload(); } }, 'reset').name('Reset to defaults');
+stage.controls.addEventListener('start', () => { if (S.camera !== 'free') { S.camera = 'free'; gui.controllersRecursive().forEach(c => c.updateDisplay()); } });
+function aim(v) {
+  const set = (p, t) => { stage.camera.position.set(...p); stage.controls.target.set(...t); };
+  if (v === 'overview') BENCH ? set([0, 5.2, 10.5], [0, 0.5, 1.0]) : set([2.0, 15.5, 17.5], [0.0, 0.0, 0.2]);
+  if (v === 'beds') set([-6.5, 3.2, 4.2], [-6.0, 0.6, -0.5]);
+  if (v === 'ct') set([5.2, 3.6, -0.6], [1.6, 0.8, -4.8]);
+  if (v === 'xray') set([-3.9, 3.2, -0.4], [-7.0, 0.7, -4.6]);
+  if (v === 'exam') set([2.6, 3.4, 1.6], [6.4, 0.7, 6.2]);
+  if (v === 'waiting') set([-4.6, 3.8, 1.6], [-6.8, 0.6, 6.0]);
+}
+
+// ---------------------------------------------------------------- loop
+let fpsT = 0, frames = 0, fps = 0, statT = 0;
+const tmp = new THREE.Vector3(), hp = new THREE.Vector3();
+const vehicleProxy = c => {   // a stand-in at the vehicle's centre so people crossing give way to it
+  const p = c.vehicle.getWorldPosition(tmp);
+  c.proxy ??= { pos: new THREE.Vector2(), yaw: 0, stopped: false, proxy: true };
+  c.proxy.pos.set(p.x, p.z); c.proxy.yaw = c.walker.yaw; c.proxy.stopped = c.walker.stopped;
+  return c.proxy;
+};
+stage.onTick(dtRaw => {
+  frames++; fpsT += dtRaw;
+  if (fpsT >= 0.5) { fps = frames / fpsT; frames = 0; fpsT = 0; }
+  const dt = Math.min(dtRaw, 0.1) * S.timeScale;
+  const walkers = [...people.filter(p => p.walker).map(p => p.walker), ...convoys.map(c => c.walker)];
+  const all = [...walkers, ...convoys.map(vehicleProxy), ...companions.map(c => ({ pos: new THREE.Vector2(c.ch.root.position.x, c.ch.root.position.z), yaw: c.leader.yaw, stopped: c.leader.stopped }))];
+  applySpacing(all, { gap: 1.5, width: 0.55 });
+  for (const c of convoys) c.update(dt);
+  for (const p of people) {
+    if (p.walker) p.walker.update(dt);
+    else { p.routine.update(dt); }
+    if (p.typing) { p.typing.update(dt, 1); p.routine?.guard?.apply(1, dt); }   // palms rest ON the desk
+  }
+  for (const c of companions) c.update(dt);
+  for (const { p, cane } of canes) if (S.canes) cane.update(p.walker.state === 'moving' || p.walker.state === 'align' || p.walker.state === 'dwell');
+  for (const r of rigs) r.update?.(dt);
+  if (S.camera.startsWith('follow:')) {
+    const p = people.find(q => q.id === S.camera.split(':')[1]);
+    if (p) {
+      const pos = p.ch.root.position, yaw = p.walker.yaw;
+      const cx = pos.x - Math.sin(yaw) * 3.6 + Math.cos(yaw) * 2.0, cz = pos.z - Math.cos(yaw) * 3.6 - Math.sin(yaw) * 2.0;
+      stage.camera.position.lerp(tmp.set(cx, 2.8, cz), 1 - Math.exp(-dtRaw * 1.5));
+      stage.controls.target.lerp(tmp.set(pos.x, 0.9, pos.z), 1 - Math.exp(-dtRaw * 2.5));
+    }
+  }
+  collisionCheck(dtRaw);
+  for (const l of labels) { l.head.getWorldPosition(hp); l.o.position.set(hp.x, hp.y + 0.38, hp.z); }
+  labelRenderer.render(stage.scene, stage.camera);
+  statT -= dtRaw;
+  if (statT <= 0) {
+    statT = 0.5;
+    const info = stage.renderer.info.render;
+    const n = people.length + convoys.length + convoys.filter(c => c.rider).length + companions.length;
+    let chk = '';
+    if (S.collisionCheck) chk = probeWorst.depth > 0
+      ? ` · check: <span class="bad">${(probeWorst.depth * 100).toFixed(1)} cm into ${probeWorst.collider}</span> (${probeWorst.who})`
+      : ' · check: <span class="ok">no body part inside furniture</span>';
+    document.getElementById('stats').innerHTML =
+      `${n} people · <b>${fps.toFixed(0)}</b> fps · ${info.calls} draw calls · ${(info.triangles / 1000).toFixed(0)}k triangles${chk}`;
+  }
+});
+
+try { await (BENCH ? buildBench() : buildRadiology()); } catch (e) { document.getElementById('stats').textContent = String(e); console.error(e); }
+refresh();
+aim(S.camera);
+document.getElementById('loading').style.display = 'none';
+window.__proto = { stage, people, convoys, companions, canes, S, refresh, aim, get probeWorst() { return probeWorst; }, ctRig };
+</script>
+</body>
+</html>

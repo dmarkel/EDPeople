@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Realistic hospital people · prototypes</title>
+<style>
+:root {
+  --bg: #f4f6f8; --card: #ffffff; --ink: #1b252e; --muted: #5b6875; --line: #dde3e8;
+  --accent: #2a7f78; --accent-soft: #e2f1ef; --warn: #9a6a12; --warn-soft: #fbf1dc; --chip: #eef2f5;
+  font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #12171c; --card: #1b2229; --ink: #e6ecf1; --muted: #9aa8b4; --line: #2b353e;
+          --accent: #5cc2b8; --accent-soft: #173431; --warn: #e5b45a; --warn-soft: #33290f; --chip: #232c34; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5; }
+main { max-width: 1120px; margin: 0 auto; padding: 32px 16px 64px; }
+header h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.01em; }
+header p { margin: 0; color: var(--muted); max-width: 760px; }
+.glance { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.glance div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 120px; }
+.glance b { display: block; font-size: 22px; line-height: 1.1; }
+.glance span { font-size: 12px; color: var(--muted); }
+.glance a { color: var(--accent); font-weight: 600; text-decoration: none; }
+h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 40px 0 6px; }
+.sub { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.card.latest { border: 2px solid var(--accent); }
+.card a.thumb { display: block; aspect-ratio: 16/10; background: #cfd6dc center/cover no-repeat; }
+.card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card h3 { margin: 0; font-size: 17px; }
+.card h3 a { color: inherit; text-decoration: none; }
+.card h3 a:hover { color: var(--accent); }
+.meta { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+.pill { padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.pill.new { background: var(--accent); color: #fff; }
+.pill.wip { background: var(--warn-soft); color: var(--warn); }
+.card p { margin: 0; font-size: 14px; }
+.card .shows { font-size: 13px; color: var(--muted); }
+.card ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+.card .lbl { font-size: 12px; font-weight: 600; color: var(--ink); margin-top: 2px; }
+.card .open { margin-top: auto; align-self: flex-start; background: var(--accent); color: #fff; text-decoration: none;
+  padding: 7px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 14px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+td.c { text-align: center; }
+tr:last-child td { border-bottom: none; }
+.yes { color: var(--accent); font-weight: 700; } .no { color: var(--line); }
+.scroll { overflow-x: auto; }
+.group { margin-bottom: 18px; }
+.group h3 { font-size: 14px; margin: 0 0 8px; }
+.group h3 span { font-weight: 400; color: var(--muted); }
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.person { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+.person b { font-size: 14px; }
+.person code { font-size: 11px; color: var(--muted); }
+.person .info { color: var(--muted); font-size: 12px; margin: 2px 0 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { background: var(--chip); border-radius: 6px; padding: 1px 6px; font-size: 11px; }
+details { margin-top: 6px; font-size: 11px; color: var(--muted); }
+details summary { cursor: pointer; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.links a { color: var(--accent); background: var(--card); border: 1px solid var(--line); padding: 8px 12px; border-radius: 8px; text-decoration: none; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Realistic hospital people</h1>
+    <p>Rigged, motion-captured staff, patients and visitors to replace the simple figures in the hospital app. They walk, sit at workstations and on chairs, lie on beds and scanners, push wheelchairs and stretchers, and use canes and walkers, without passing through furniture. Each prototype below is one step; all of them still work, so you can compare and tune.</p>
+    <div class="glance" id="glance"></div>
+  </header>
+
+  <h2>Prototypes</h2>
+  <p class="sub">Newest first. Every prototype has an <b>Adjust</b> panel; use <b>📋 Copy settings</b> and paste the result to Claude to make your values the default.</p>
+  <div class="grid" id="protos"></div>
+
+  <h2>What the characters can do</h2>
+  <p class="sub">From the built catalog. Pushing wheelchairs, stretchers and walkers, canes and typing work for every character (they are added on top of the walk and seated poses).</p>
+  <div class="scroll"><table id="caps"></table></div>
+
+  <h2>Characters</h2>
+  <p class="sub" id="charsub"></p>
+  <div id="chars"></div>
+
+  <h2>Docs</h2>
+  <div class="links">
+    <a href="../docs/INTEGRATION.md">Integration guide (use in your app)</a>
+    <a href="../docs/QA.md">QA report</a>
+    <a href="../docs/RULES.md">Rules &amp; how to add characters</a>
+    <a href="../docs/PROGRESS.md">Progress log</a>
+    <a href="../docs/RESEARCH.md">Research: model sources &amp; licences</a>
+    <a href="../tools/web-tests/sit_collision.html">Test: body vs furniture (all sit / lie cycles)</a>
+    <a href="../assets/previews/rocketbox_medical_avatars.jpg">Medical avatar line-up</a>
+  </div>
+</main>
+<script type="module">
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const protos = await (await fetch('prototypes.json', { cache: 'no-cache' })).json();
+const ordered = [...protos].reverse();
+document.getElementById('protos').innerHTML = ordered.map((p, i) => `
+  <article class="card ${i === 0 ? 'latest' : ''}">
+    <a class="thumb" href="${esc(p.path)}" style="background-image:url('${esc(p.thumb)}')" aria-label="Open ${esc(p.title)}"></a>
+    <div class="body">
+      <div class="meta">${i === 0 ? '<span class="pill new">latest</span>' : ''}<span class="pill ${/ready|done/.test(p.status) ? '' : 'wip'}">${esc(p.status)}</span><span>${esc(p.id.slice(0, 2))} · ${esc(p.date)}${p.updated ? ` · updated ${esc(p.updated)}` : ''}</span></div>
+      <h3><a href="${esc(p.path)}">${esc(p.title)}</a></h3>
+      <p>${esc(p.summary)}</p>
+      ${p.shows ? `<div class="shows"><b>Characters:</b> ${esc(p.shows)}</div>` : ''}
+      <div class="lbl">Things to check</div>
+      <ul>${p.check.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+      <a class="open" href="${esc(p.path)}">Open prototype →</a>
+    </div>
+  </article>`).join('');
+
+const GROUPS = [
+  ['provider', 'Physicians, nurses & surgeons'], ['radiology', 'Radiology'], ['transport', 'Patient transport'], ['ems', 'EMS'],
+  ['registration', 'Registration'], ['security', 'Security'], ['patient', 'Patients'], ['visitor', 'Visitors & caretakers'],
+];
+const CAPS = [
+  ['Walk, idle, look around', c => c.walk && c.look_around], ['Read a chart', c => c.check_chart],
+  ['Sit at a desk (+ typing)', c => c.sit_down_desk], ['Sit on a chair / wheelchair', c => c.sit_down_chair],
+  ['Slow / limping walk', c => c.walk_slow || c.walk_tired], ['Lie on bed, exam table, CT', c => c.lie_down_bed],
+];
+try {
+  const cat = await (await fetch('../assets/models/catalog.json', { cache: 'no-cache' })).json();
+  const all = Object.entries(cat);
+  const nClips = new Set(all.flatMap(([, c]) => Object.keys(c.clips))).size;
+  document.getElementById('glance').innerHTML = `
+    <div><b>${all.length}</b><span>characters</span></div>
+    <div><b>${new Set(all.map(([, c]) => c.role)).size}</b><span>roles</span></div>
+    <div><b>${nClips}</b><span>animation clips</span></div>
+    <div><b>${protos.length}</b><span>prototypes</span></div>
+    <div><b><a href="${esc(protos.at(-1).path)}">${esc(protos.at(-1).id.slice(0, 2))} →</a></b><span>latest: ${esc(protos.at(-1).title)}</span></div>`;
+  const byRole = r => all.filter(([, c]) => c.role === r);
+  document.getElementById('caps').innerHTML = `<tr><th>Who</th>${CAPS.map(([n]) => `<th class="c">${esc(n)}</th>`).join('')}</tr>` +
+    GROUPS.filter(([r]) => byRole(r).length).map(([r, name]) => {
+      const list = byRole(r);
+      return `<tr><td><b>${esc(name)}</b><br><span style="color:var(--muted);font-size:12px">${list.length} characters</span></td>${CAPS.map(([, f]) => {
+        const n = list.filter(([, c]) => f(c.clips)).length;
+        return `<td class="c">${n === list.length ? '<span class="yes">✓</span>' : n ? `${n}/${list.length}` : '<span class="no">–</span>'}</td>`;
+      }).join('')}</tr>`;
+    }).join('');
+  document.getElementById('charsub').textContent = `${all.length} characters from Microsoft Rocketbox (MIT licence), built by tools/build.py from assets/manifest.json. Grouped by role.`;
+  const chip = c => CAPS.filter(([, f]) => f(c.clips)).map(([n]) => `<span class="chip">${esc(n.replace(/ \(.*\)| \/.*|, idle.*/g, ''))}</span>`).join('');
+  document.getElementById('chars').innerHTML = GROUPS.filter(([r]) => byRole(r).length).map(([r, name]) => `
+    <div class="group"><h3>${esc(name)} <span>· ${byRole(r).length}</span></h3><div class="people">${byRole(r).map(([id, c]) => `
+      <div class="person"><b>${esc(c.label.replace(/ - .*$/, ''))}</b><br><code>${esc(id)}</code>
+        <div class="info">${c.height_m.toFixed(2)} m · ${Object.entries(c.sizesMB).map(([s, mb]) => `${s}px ${mb} MB`).join(' · ')} · <code>${esc(c.avatar.split('/').pop())}</code>${c.variantOf ? ' (recoloured)' : ''}</div>
+        <div class="chips">${chip(c)}</div>
+        <details><summary>${Object.keys(c.clips).length} clips</summary>${Object.keys(c.clips).map(esc).join(', ')}</details>
+      </div>`).join('')}</div></div>`).join('');
+} catch (e) { document.getElementById('charsub').textContent = 'Could not read the catalog: ' + e; }
+</script>
+</body>
+</html>

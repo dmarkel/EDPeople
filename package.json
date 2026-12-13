@@ -1,0 +1,41 @@
+{
+  "name": "hospital-people",
+  "version": "0.1.0",
+  "description": "Realistic rigged, motion-captured hospital staff and patients for three.js: walking, sitting at desks and chairs, lying on beds / exam tables / CT, wheelchairs, stretchers, canes and walkers.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./shared/*": "./prototypes/shared/*",
+    "./catalog.json": "./assets/models/catalog.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "hospital-people-assets": "./tools/copy-assets.mjs"
+  },
+  "files": [
+    "index.js",
+    "prototypes/shared/",
+    "assets/models/",
+    "tools/copy-assets.mjs",
+    "docs/INTEGRATION.md",
+    "docs/RULES.md",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dmarkel/EDPeople.git"
+  },
+  "homepage": "https://github.com/dmarkel/EDPeople#readme",
+  "sideEffects": false,
+  "peerDependencies": {
+    "three": ">=0.170.0"
+  },
+  "scripts": {
+    "serve": "python3 tools/serve.py 8080",
+    "build:character": "python3 tools/build.py",
+    "copy-assets": "node tools/copy-assets.mjs"
+  },
+  "private": true,
+  "license": "UNLICENSED"
+}

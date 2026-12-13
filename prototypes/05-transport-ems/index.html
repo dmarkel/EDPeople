@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>05 · Patient transport & EMS</title>
+<link rel="stylesheet" href="../shared/ui.css">
+<style>
+  .label { font: 600 12px ui-sans-serif, -apple-system, "Segoe UI", sans-serif; color: #1d2730;
+    background: rgba(255,255,255,.9); border: 1px solid #d4dbe1; border-radius: 6px; padding: 3px 7px;
+    white-space: nowrap; text-align: center; line-height: 1.3; }
+  .label span { display: block; font-weight: 400; color: #5d6b77; font-size: 11px; }
+  .sign { font: 700 13px ui-sans-serif, -apple-system, sans-serif; letter-spacing: .08em; color: #fff;
+    background: #b3262d; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; }
+  .sign.blue { background: #2c5d73; font-size: 11px; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div class="hud">
+  <a class="crumb" href="../index.html">← All prototypes</a>
+  <h1>05 · Patient transport &amp; EMS</h1>
+  <div><b>EMS</b> crew bring a patient in from the ambulance on a cot (one pushes, one guides). <b>Transporters</b> push a wheelchair and a hospital stretcher. Hands are locked onto the handles with IK; untick it to see the raw walk.</div>
+  <div class="stats" id="stats">Loading…</div>
+</div>
+<div class="loading" id="loading">Loading characters…</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import GUI from 'three/addons/libs/lil-gui.module.min.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { createStage, addStudioFloor } from '../shared/stage.js';
+import { loadCatalog, loadTemplate, Character, applyLook, DEFAULT_LOOK } from '../shared/characters.js';
+import { Walker, routeLine } from '../shared/locomotion.js';
+import { Convoy, makeWheelchair, makeStretcher, makeAmbulance } from '../shared/transport.js';
+import { equipProps } from '../shared/props.js';
+
+const pt = (x, z, extra) => ({ x, z, ...extra });
+// Convoy routes (pusher position; the vehicle rolls ahead of it). Loops; wide corners.
+const CONVOYS = [
+  { key: 'ems', title: 'EMS crew + cot', pusher: 'ems_paramedic_m01', helper: 'ems_paramedic_f01', rider: 'patient_adult_m01',
+    vehicle: () => makeStretcher({ style: 'ems' }), speed: 1.15, color: 0xc8262e,
+    route: [pt(9.4, 2.6, { dwell: 'idle', dwellTime: 4 }), pt(7.6, -0.7), pt(2.0, -0.7), pt(-4.6, -2.6, { dwell: 'idle', dwellTime: 5 }), pt(-8.6, -2.0), pt(-9.4, 0.4), pt(-6.0, 1.0), pt(1.5, 0.8), pt(8.4, 0.8), pt(12.2, -0.6), pt(13.4, 1.0), pt(11.6, 2.4)] },
+  { key: 'wheelchair', title: 'Transport · wheelchair', pusher: 'transport_tech_f01', rider: 'patient_adult_f01',
+    vehicle: makeWheelchair, speed: 1.0, color: 0x2a9d8f,
+    route: [pt(-8.0, 4.6), pt(3.0, 4.6), pt(4.4, 3.4, { dwell: 'idle', dwellTime: 3 }), pt(3.0, 2.4), pt(-8.0, 2.4), pt(-9.4, 3.5)] },
+  { key: 'stretcher', title: 'Transport · stretcher', pusher: 'transport_tech_m01', rider: 'patient_adult_m01',
+    vehicle: () => makeStretcher({ style: 'hospital' }), speed: 0.95, color: 0x264653,
+    route: [pt(-3.0, -5.0), pt(3.4, -5.0), pt(4.8, -6.3), pt(3.4, -7.6), pt(-3.0, -7.6), pt(-4.4, -6.3)] },
+];
+
+const KEY = 'proto05-settings';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+const S = Object.assign({ ik: true, lean: 0.12, behind: 0.46, speedScale: 1, timeScale: 1, labels: true, showRoutes: false,
+  camera: 'overview', textures: '1024', ...DEFAULT_LOOK }, saved);
+
+const stage = createStage(document.getElementById('app'), {
+  cameraPos: [7.0, 12.5, 19.0], target: [4.6, 0.0, -1.6], fov: 42, shadowExtent: 15, background: '#e9edf0', keyIntensity: 1.8,
+});
+stage.key.shadow.mapSize.set(4096, 4096);
+stage.controls.maxDistance = 45;
+addStudioFloor(stage.scene, 36);
+
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.domElement.style.cssText = 'position:fixed;inset:0;pointer-events:none';
+document.body.appendChild(labelRenderer.domElement);
+const resizeLabels = () => labelRenderer.setSize(innerWidth, innerHeight);
+addEventListener('resize', resizeLabels); resizeLabels();
+
+// ---------------------------------------------------------------- scene: ED entrance
+const env = new THREE.Group(); stage.scene.add(env);
+const mat = (c, r = 0.7) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
+function box(w, h, d, m, x, y, z, parent = env) {
+  const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z);
+  b.castShadow = b.receiveShadow = true; parent.add(b); return b;
+}
+function sign(text, x, y, z, cls = '') {
+  const d = document.createElement('div'); d.className = 'sign ' + cls; d.textContent = text;
+  const o = new CSS2DObject(d); o.position.set(x, y, z); env.add(o); return o;
+}
+const wallM = mat(0xcfd8de), postM = mat(0x7d8a94, 0.4);
+// facade along x = 6 with a 3.4 m entrance (cut-away walls so you can see in)
+box(0.25, 0.5, 6.4, wallM, 6, 0.25, -5.0); box(0.25, 0.5, 6.4, wallM, 6, 0.25, 5.0);
+for (const z of [-1.8, 1.8]) box(0.3, 2.8, 0.3, postM, 6, 1.4, z);
+box(0.35, 0.35, 3.9, postM, 6, 2.95, 0);
+sign('Emergency', 6, 3.5, 0);
+// outside: ambulance bay paving
+const bay = new THREE.Mesh(new THREE.PlaneGeometry(12, 13), mat(0x6d7479, 0.95)); bay.rotation.x = -Math.PI / 2; bay.position.set(12.2, 0.004, 1.2); bay.receiveShadow = true; env.add(bay);
+for (const z of [-4.6, -1.0, 7.0]) { const l = new THREE.Mesh(new THREE.PlaneGeometry(7, 0.12), mat(0xf3f3ee, 0.8)); l.rotation.x = -Math.PI / 2; l.position.set(13.5, 0.006, z); env.add(l); }
+const amb = makeAmbulance(); amb.position.set(10.6, 0, 4.3); amb.rotation.y = -0.4; env.add(amb);
+// inside: trauma bay + corridor markings
+const tb = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.8), mat(0xd9e7ef, 0.8)); tb.rotation.x = -Math.PI / 2; tb.position.set(-5.2, 0.005, -3.9); env.add(tb);
+box(3.4, 0.04, 0.04, postM, -5.2, 2.4, -2.5); box(0.04, 0.04, 2.8, postM, -6.9, 2.4, -3.9); box(0.04, 0.04, 2.8, postM, -3.5, 2.4, -3.9);
+const curtain = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.9), new THREE.MeshStandardMaterial({ color: 0x8fb7c9, roughness: 0.9, side: THREE.DoubleSide }));
+curtain.position.set(-6.9, 1.35, -4.5); curtain.rotation.y = Math.PI / 2; env.add(curtain);
+sign('Trauma 1', -5.2, 2.75, -2.5, 'blue');
+sign('Main corridor', 0, 2.2, -6.3, 'blue');
+sign('Lobby', -2.5, 2.0, 3.5, 'blue');
+
+// ---------------------------------------------------------------- people
+const catalog = await loadCatalog();
+const convoys = [];
+const labels = [];
+const routes = new THREE.Group(); stage.scene.add(routes);
+
+async function makeCharacter(id) {
+  const entry = catalog[id];
+  if (!entry) throw new Error('missing from catalog: ' + id);
+  const ch = new Character(await loadTemplate(entry, S.textures), entry);
+  equipProps(ch); applyLook(ch.model, S);
+  return ch;
+}
+function labelFor(ch, title, sub) {
+  const div = document.createElement('div'); div.className = 'label'; div.innerHTML = `${title}<span>${sub}</span>`;
+  const o = new CSS2DObject(div); stage.scene.add(o);
+  labels.push({ o, head: ch.bone('Bip01 Head') });
+}
+
+async function spawnConvoy(cfg) {
+  const [pusher, rider, helper] = await Promise.all([cfg.pusher, cfg.rider, cfg.helper].map(id => (id ? makeCharacter(id) : null)));
+  const c = new Convoy({ scene: stage.scene, pusher, rider, helper, vehicle: cfg.vehicle(), route: cfg.route,
+    speed: cfg.speed * S.speedScale, lean: S.lean, behind: S.behind });
+  c.cfg = cfg;
+  labelFor(pusher, cfg.key === 'ems' ? 'Paramedic' : 'Transporter', /_f\d+$/.test(cfg.pusher) ? 'female · pushing' : 'male · pushing');
+  if (helper) labelFor(helper, 'Paramedic', /_f\d+$/.test(cfg.helper) ? 'female · guiding' : 'male · guiding');
+  convoys.push(c);
+  routes.add(routeLine(cfg.route, cfg.color));
+  return c;
+}
+
+// a security officer at the entrance, plus a nurse walking between lobby and trauma bay
+const extras = [];
+async function spawnWalker(id, title, route, speed) {
+  const ch = await makeCharacter(id);
+  stage.scene.add(ch.root);
+  extras.push(new Walker(ch, route, { speed }));
+  labelFor(ch, title, /_f\d+$/.test(id) ? 'female' : 'male');
+}
+
+// ---------------------------------------------------------------- UI
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
+function refresh() {
+  for (const c of convoys) {
+    c.ik = S.ik; c.lean = S.lean; c.walker.opts.speed = c.cfg.speed * S.speedScale;
+    const u = c.vehicle.userData; c.vehicle.position.z = -u.grips.L.z + S.behind;
+  }
+  for (const l of labels) l.o.visible = S.labels;
+  labelRenderer.domElement.style.display = S.labels ? '' : 'none';
+  routes.visible = S.showRoutes;
+  save();
+}
+const gui = new GUI({ title: 'Adjust' });
+const fP = gui.addFolder('Pushing');
+fP.add(S, 'ik').name('hands on handles (IK)').onChange(refresh);
+fP.add(S, 'lean', 0, 0.35, 0.01).name('pusher lean').onChange(refresh);
+fP.add(S, 'behind', 0.3, 0.7, 0.01).name('distance to handles (m)').onChange(refresh);
+fP.add(S, 'speedScale', 0.5, 1.6, 0.01).name('speed ×').onChange(refresh);
+const fV = gui.addFolder('View');
+fV.add(S, 'timeScale', 0.1, 3, 0.05).name('sim time ×');
+fV.add(S, 'camera', { Overview: 'overview', Free: 'free', 'Follow EMS': 'follow:0', 'Follow wheelchair': 'follow:1', 'Follow stretcher': 'follow:2', 'Ambulance bay': 'bay' })
+  .onChange(v => { aim(v); save(); });
+fV.add(S, 'labels').name('name labels').onChange(refresh);
+fV.add(S, 'showRoutes').name('show routes').onChange(refresh);
+const fL = gui.addFolder('Look (materials)');
+fL.add(S, 'roughnessScale', 0.4, 1.6, 0.01).name('roughness ×').onChange(() => { convoys.forEach(c => [c.pusher, c.rider, c.helper].forEach(ch => ch && applyLook(ch.model, S))); save(); });
+fL.add(S, 'envIntensity', 0, 2, 0.05).name('reflections').onChange(() => { convoys.forEach(c => [c.pusher, c.rider, c.helper].forEach(ch => ch && applyLook(ch.model, S))); save(); });
+fL.close();
+gui.add({ copy() {
+  navigator.clipboard?.writeText(JSON.stringify(S, null, 2));
+  const t = document.getElementById('toast');
+  t.textContent = 'Settings copied - paste them to Claude to make them the default';
+  t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2600);
+} }, 'copy').name('📋 Copy settings');
+gui.add({ reset() { try { localStorage.removeItem(KEY); } catch {} location.reload(); } }, 'reset').name('Reset to defaults');
+stage.controls.addEventListener('start', () => { if (S.camera !== 'free') { S.camera = 'free'; gui.controllersRecursive().forEach(c => c.updateDisplay()); } });
+function aim(v) {
+  if (v === 'overview') { stage.camera.position.set(7.0, 12.5, 19.0); stage.controls.target.set(4.6, 0.0, -1.6); }
+  if (v === 'bay') { stage.camera.position.set(4.5, 3.2, 6.5); stage.controls.target.set(9.5, 0.9, -1.5); }
+}
+
+// ---------------------------------------------------------------- loop
+let fpsT = 0, frames = 0, fps = 0, statT = 0;
+const tmp = new THREE.Vector3(), hp = new THREE.Vector3();
+stage.onTick(dtRaw => {
+  frames++; fpsT += dtRaw;
+  if (fpsT >= 0.5) { fps = frames / fpsT; frames = 0; fpsT = 0; }
+  const dt = Math.min(dtRaw, 0.1) * S.timeScale;
+  for (const c of convoys) c.update(dt);
+  for (const w of extras) w.update(dt);
+  if (S.camera.startsWith('follow:')) {
+    const c = convoys[+S.camera.split(':')[1]];
+    if (c) {
+      const p = c.unit.position, yaw = c.walker.yaw;
+      // behind-left of the pusher, looking at the vehicle
+      const cx = p.x - Math.sin(yaw) * 3.2 + Math.cos(yaw) * 2.2, cz = p.z - Math.cos(yaw) * 3.2 - Math.sin(yaw) * 2.2;
+      stage.camera.position.lerp(tmp.set(cx, 2.6, cz), 1 - Math.exp(-dtRaw * 2));
+      stage.controls.target.lerp(tmp.set(p.x + Math.sin(yaw) * 1.2, 0.9, p.z + Math.cos(yaw) * 1.2), 1 - Math.exp(-dtRaw * 3));
+    }
+  }
+  for (const l of labels) { l.head.getWorldPosition(hp); l.o.position.set(hp.x, hp.y + 0.38, hp.z); }
+  labelRenderer.render(stage.scene, stage.camera);
+  statT -= dtRaw;
+  if (statT <= 0) {
+    statT = 0.5;
+    const info = stage.renderer.info.render;
+    document.getElementById('stats').innerHTML =
+      `${convoys.length} convoys · <b>${fps.toFixed(0)}</b> fps · ${info.calls} draw calls · ${(info.triangles / 1000).toFixed(0)}k triangles`;
+  }
+});
+
+try {
+  await Promise.all([
+    ...CONVOYS.map(spawnConvoy),
+    spawnWalker('security_m01', 'Security', [pt(4.6, 2.6, { dwell: 'look_around', dwellTime: 6, face: [9, 0] }), pt(4.4, -2.6, { dwell: 'idle', dwellTime: 5, face: [9, -1] })], 0.9),
+    spawnWalker('provider_nurse_f01', 'Nurse', [pt(-2.0, 1.8), pt(-3.4, -2.2, { dwell: 'check_chart', dwellTime: 6, face: [-5, -3.5] }), pt(1.0, -2.0), pt(1.0, 1.8)], 1.25),
+  ]);
+} catch (e) { document.getElementById('stats').textContent = String(e); }
+convoys.sort((a, b) => CONVOYS.indexOf(a.cfg) - CONVOYS.indexOf(b.cfg));
+refresh();
+aim(S.camera);
+document.getElementById('loading').style.display = 'none';
+window.__proto = { stage, convoys, extras, S, refresh, aim };
+</script>
+</body>
+</html>

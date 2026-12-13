@@ -1,0 +1,112 @@
+[
+ {
+  "id": "01-provider-viewer",
+  "title": "Character viewer",
+  "date": "2026-12-12",
+  "updated": "2026-12-13",
+  "status": "ready for review",
+  "summary": "Look at any of the 25 characters up close and play any of their clips (walks, sitting, lying down). Turntable, texture size (1024 / 2048) and material sliders. Started as the first realistic provider; now covers the whole roster.",
+  "shows": "all 25 (pick from the model menu)",
+  "check": [
+   "Faces, skin and hair at close range",
+   "Clothing: too shiny or too flat? (roughness ×, normal detail ×)",
+   "Grey hair on the older patients, recoloured scrubs on transport and radiology",
+   "Is 2048 worth twice the download for staff seen up close?"
+  ],
+  "path": "01-provider-viewer/index.html",
+  "thumb": "01-provider-viewer/thumb.jpg"
+ },
+ {
+  "id": "02-provider-corridor-walk",
+  "title": "First walk: a corridor round",
+  "date": "2026-12-12",
+  "status": "ready for review",
+  "summary": "The first locomotion test: one provider walks a hall, looks into a patient room, reads a chart at the nurse station and repeats. Feet are speed-matched to the ground, turns are smooth and people slow down before stopping. Toggle the old capsule figure for a before/after.",
+  "shows": "any one physician, nurse or surgeon",
+  "check": [
+   "Walking pace (hospital staff often walk 1.3-1.5 m/s)",
+   "Do turns look natural? (turn rate)",
+   "Camera: follow / side track / free"
+  ],
+  "path": "02-provider-corridor-walk/index.html",
+  "thumb": "02-provider-corridor-walk/thumb.jpg"
+ },
+ {
+  "id": "03-care-team",
+  "title": "Care team: physicians, nurses & surgeons",
+  "date": "2026-12-12",
+  "status": "ready for review",
+  "summary": "The six providers (female and male physician, nurse, surgeon). Line-up mode compares them side by side; Corridor mode has everyone doing their own rounds and queueing instead of walking through each other. The 'extra people' slider stress-tests up to 66 people with an fps readout.",
+  "shows": "6 providers",
+  "check": [
+   "Do the six read as the right roles at a glance? (the male nurse wears a white coat)",
+   "Crowd flow: natural, or too orderly?",
+   "Performance on your machine with 20 / 40 / 60 extra people"
+  ],
+  "path": "03-care-team/index.html",
+  "thumb": "03-care-team/thumb.jpg"
+ },
+ {
+  "id": "04-sitting-stations",
+  "title": "Staff at stations: desks & chairs",
+  "date": "2026-12-12",
+  "updated": "2026-12-13",
+  "status": "ready for review",
+  "summary": "Staff walk to the nurse, physician, registration and security stations, sit, type and get up again; patients use the waiting chairs. At desks the chair is pulled out while they step in, slides under them, and they roll in to the desk (and back out before standing), so legs never pass through the desk or chair. Line-up mode seats everyone side by side.",
+  "shows": "16 staff and patients",
+  "check": [
+   "Chair pull-out and roll-in: watch one person at 0.3× sim time",
+   "Keyboard reach and lean toward the screen (lean slider)",
+   "How long should people stay at the stations? (time seated ×)"
+  ],
+  "path": "04-sitting-stations/index.html",
+  "thumb": "04-sitting-stations/thumb.jpg"
+ },
+ {
+  "id": "05-transport-ems",
+  "title": "Patient transport & EMS",
+  "date": "2026-12-12",
+  "updated": "2026-12-13",
+  "status": "ready for review",
+  "summary": "An EMS crew (one pushing, one guiding) bring a patient in from the ambulance on a cot; transporters push a wheelchair and a hospital stretcher. Hands are locked to the handles with IK and wheels roll with the ground speed. Patients on the cot and stretcher now use the real lying pose (breathing) under a blanket.",
+  "shows": "2 paramedics, 2 transporters, 2 patients, security, nurse",
+  "check": [
+   "Pusher posture: lean and distance-to-handles sliders",
+   "Convoy speed (speed ×)",
+   "Follow cameras: EMS / wheelchair / stretcher"
+  ],
+  "path": "05-transport-ems/index.html",
+  "thumb": "05-transport-ems/thumb.jpg"
+ },
+ {
+  "id": "06-radiology-mobility",
+  "title": "Radiology, exam & patient mobility",
+  "date": "2026-12-13",
+  "status": "ready for review",
+  "summary": "Patients go from the waiting area to X-ray, CT (they lie down, the table rises and slides into the scanner, then brings them back), the exam chair and a hospital bed. Wheelchairs are pushed by a radiology tech and a caretaker; an older patient uses a rollator, another a walking frame, two walk with canes (one with a companion). The CT tech works at the control desk. 'Patient bench' shows every patient sitting on an exam chair and lying on a bed. Tick 'body vs furniture check' to measure clipping live.",
+  "shows": "2 radiology techs, 7 patients (5 older), 2 visitors / caretakers",
+  "check": [
+   "Lying down and getting up (bed, X-ray table, CT): believable at normal speed?",
+   "Cane and walking-aid users: pace and posture",
+   "Body vs furniture check: does it stay green while you watch?",
+   "Patient bench: does every patient look right on the chair and the bed?"
+  ],
+  "path": "06-radiology-mobility/index.html",
+  "thumb": "06-radiology-mobility/thumb.jpg"
+ },
+ {
+  "id": "07-app-integration",
+  "title": "App integration: your code moves, the package animates",
+  "date": "2026-12-13",
+  "status": "ready for review",
+  "summary": "How the characters plug into an existing app. A stand-in 'app' moves its own agents (you can drop its update rate to 10 Hz like server ticks) and the package only animates them through CharacterDriver: speed-matched walking, sit() at a desk (typing) and an exam chair, lie() in a bed and on the CT, perform() gestures, a wheelchair moved by the app, a companion and a cane. Everything is imported from the package entry index.js; docs/INTEGRATION.md explains each call.",
+  "shows": "8 people driven by app code: nurse, radiology tech, transporter, 4 patients, 1 visitor",
+  "check": [
+   "Does walking still look natural at 'app update rate' 10 Hz (try with and without interpolation)?",
+   "Turning into a seat or bed and sitting / lying: smooth?",
+   "Would this mapping (approachFor → sit / lie → standUp) fit how your app models agents?"
+  ],
+  "path": "07-app-integration/index.html",
+  "thumb": "07-app-integration/thumb.jpg"
+ }
+]

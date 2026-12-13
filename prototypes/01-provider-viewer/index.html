@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>01 · Provider viewer</title>
+<link rel="stylesheet" href="../shared/ui.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div class="hud">
+  <a class="crumb" href="../index.html">← All prototypes</a>
+  <h1>01 · Character viewer</h1>
+  <div>Inspect any of the characters up close: materials, textures and every animation clip (walks, sitting, lying down) on a turntable. Drag to orbit, scroll to zoom.</div>
+  <div class="stats" id="stats">Loading…</div>
+</div>
+<div class="loading" id="loading">Loading character…</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import GUI from 'three/addons/libs/lil-gui.module.min.js';
+import { equipProps } from '../shared/props.js';
+import { createStage, addStudioFloor } from '../shared/stage.js';
+import { loadCatalog, loadTemplate, Character, applyLook, countTriangles, DEFAULT_LOOK } from '../shared/characters.js';
+
+const KEY = 'proto01-settings';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+
+const stage = createStage(document.getElementById('app'), { cameraPos: [1.6, 1.45, 3.0], target: [0, 0.95, 0], shadowExtent: 2.5 });
+addStudioFloor(stage.scene);
+
+const catalog = await loadCatalog();
+const ids = Object.keys(catalog);
+const S = Object.assign({
+  character: ids[0], textures: '1024', clip: 'walk', speed: 1, turntable: true, turnSpeed: 0.35,
+  skeleton: false, wireframe: false, exposure: 1.0, keyLight: 2.2, background: '#dfe5ea',
+  ...DEFAULT_LOOK,
+}, saved);
+if (!catalog[S.character]) S.character = ids[0];
+
+let ch = null, helper = null, gltfInfo = null;
+const pivot = new THREE.Group();
+stage.scene.add(pivot);
+
+async function load() {
+  document.getElementById('loading').style.display = 'grid';
+  const entry = catalog[S.character];
+  if (!entry.files[S.textures]) S.textures = Object.keys(entry.files)[0];
+  const gltf = await loadTemplate(entry, S.textures);
+  if (ch) pivot.remove(ch.root);
+  if (helper) stage.scene.remove(helper);
+  ch = new Character(gltf, entry);
+  pivot.add(ch.root);
+  equipProps(ch);
+  helper = new THREE.SkeletonHelper(ch.model);
+  helper.visible = S.skeleton;
+  stage.scene.add(helper);
+  gltfInfo = { tris: countTriangles(ch.model), ms: gltf.userData.loadMs, mb: entry.sizesMB[S.textures] };
+  refresh();
+  if (!ch.actions[S.clip]) S.clip = 'idle';
+  ch.play(S.clip, 0);
+  document.getElementById('loading').style.display = 'none';
+  updateStats();
+  // lil-gui's options() replaces the controller, so re-attach the handler each time
+  clipCtrl = clipCtrl.options(Object.keys(ch.actions)).name('animation').onChange(onClip);
+  clipCtrl.setValue(S.clip);
+}
+
+function refresh() {
+  if (!ch) return;
+  applyLook(ch.model, S);
+  stage.renderer.toneMappingExposure = S.exposure;
+  stage.key.intensity = S.keyLight;
+  stage.scene.background.set(S.background);
+  helper && (helper.visible = S.skeleton);
+  ch.model.traverse(o => { if (o.isMesh) o.material.wireframe = S.wireframe; });
+  if (ch.current) ch.current.timeScale = S.speed;
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
+}
+
+function updateStats() {
+  const e = catalog[S.character], c = e.clips[S.clip] || {};
+  document.getElementById('stats').innerHTML =
+    `<b>${e.label}</b><br>` +
+    `Source: Rocketbox <code>${e.avatar}</code> (MIT)<br>` +
+    `Height <b>${e.height_m.toFixed(2)} m</b> · <b>${Math.round(gltfInfo.tris).toLocaleString()}</b> triangles · ` +
+    `<b>${gltfInfo.mb} MB</b> @ ${S.textures}px · loaded in ${(gltfInfo.ms / 1000).toFixed(1)} s<br>` +
+    `Clip <b>${S.clip}</b>: ${c.seconds?.toFixed(2)} s` + (c.speed_mps ? ` · natural speed <b>${c.speed_mps} m/s</b>` : '');
+}
+
+const gui = new GUI({ title: 'Adjust' });
+const fC = gui.addFolder('Character');
+fC.add(S, 'character', ids).name('model').onChange(load);
+fC.add(S, 'textures', ['1024', '2048']).name('texture size').onChange(load);
+const onClip = v => { ch.play(v, 0.3); refresh(); updateStats(); };
+let clipCtrl = fC.add(S, 'clip', []).name('animation').onChange(onClip);
+fC.add(S, 'speed', 0, 2, 0.05).name('playback speed').onChange(refresh);
+fC.add(S, 'turntable');
+fC.add(S, 'turnSpeed', 0, 1.5, 0.05).name('turn speed');
+const fL = gui.addFolder('Look (materials)');
+fL.add(S, 'roughnessScale', 0.4, 1.6, 0.01).name('roughness ×').onChange(refresh);
+fL.add(S, 'normalScale', 0, 2.5, 0.05).name('normal detail ×').onChange(refresh);
+fL.add(S, 'hairAlphaCutoff', 0.05, 0.9, 0.01).name('hair cut-off').onChange(refresh);
+fL.add(S, 'envIntensity', 0, 2, 0.05).name('reflections').onChange(refresh);
+const fV = gui.addFolder('View');
+fV.add(S, 'exposure', 0.4, 1.8, 0.01).onChange(refresh);
+fV.add(S, 'keyLight', 0, 5, 0.1).name('key light').onChange(refresh);
+fV.addColor(S, 'background').onChange(refresh);
+fV.add(S, 'skeleton').onChange(refresh);
+fV.add(S, 'wireframe').onChange(refresh);
+fV.close();
+gui.add({ copy() {
+  navigator.clipboard?.writeText(JSON.stringify(S, null, 2));
+  const t = document.getElementById('toast');
+  t.textContent = 'Settings copied - paste them to Claude to make them the default';
+  t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2600);
+} }, 'copy').name('📋 Copy settings');
+gui.add({ reset() { try { localStorage.removeItem(KEY); } catch {} location.reload(); } }, 'reset').name('Reset to defaults');
+
+stage.onTick(dt => {
+  if (!ch) return;
+  if (S.turntable) pivot.rotation.y += dt * S.turnSpeed;
+  ch.update(dt);
+});
+
+await load();
+window.__proto = { stage, get ch() { return ch; }, S, refresh, load };
+</script>
+</body>
+</html>

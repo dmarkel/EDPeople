@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>02 · Provider corridor walk</title>
+<link rel="stylesheet" href="../shared/ui.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div class="hud">
+  <a class="crumb" href="../index.html">← All prototypes</a>
+  <h1>02 · Provider walking a hospital corridor</h1>
+  <div>The provider does a round: walks the hall, looks into a patient room, checks a chart at the nurse station, turns around and repeats. Feet are speed-matched to the ground.</div>
+  <div class="stats" id="stats">Loading…</div>
+</div>
+<div class="loading" id="loading">Loading character…</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import GUI from 'three/addons/libs/lil-gui.module.min.js';
+import { equipProps } from '../shared/props.js';
+import { createStage } from '../shared/stage.js';
+import { loadCatalog, loadTemplate, Character, applyLook, DEFAULT_LOOK } from '../shared/characters.js';
+import { Walker, routeLine } from '../shared/locomotion.js';
+import { buildCorridor, PROVIDER_ROUTE } from '../shared/hospital.js';
+
+const KEY = 'proto02-settings';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+
+const stage = createStage(document.getElementById('app'), {
+  cameraPos: [-6, 4.2, 9], target: [-2, 0.9, 0], fov: 40, shadowExtent: 5, background: '#e9edf0', keyIntensity: 1.8,
+});
+stage.controls.maxDistance = 30;
+buildCorridor(stage.scene);
+
+const catalog = await loadCatalog();
+const ids = Object.keys(catalog).filter(id => catalog[id].role === 'provider');
+const S = Object.assign({
+  character: ids[0], textures: '1024', speed: 1.2, fastThreshold: 1.42, turnRate: 3.2,
+  camera: 'follow', showRoute: true, comparison: false, paused: false, timeScale: 1,
+  ...DEFAULT_LOOK,
+}, saved);
+if (!catalog[S.character]) S.character = ids[0];
+
+const route = routeLine(PROVIDER_ROUTE);
+stage.scene.add(route);
+
+// "Before" stand-in: the kind of simple capsule figure the app uses today.
+function makeCapsulePerson() {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({ color: 0x3d7dd8, roughness: 0.6 });
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.9, 6, 16), mat);
+  body.position.y = 0.67;   // capsule spans 0 .. 1.34 m
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.14, 24, 16), new THREE.MeshStandardMaterial({ color: 0xf0c8a0, roughness: 0.6 }));
+  head.position.y = 1.5;
+  for (const m of [body, head]) { m.castShadow = true; g.add(m); }
+  return g;
+}
+const capsule = makeCapsulePerson();
+stage.scene.add(capsule);
+const capsuleRoute = PROVIDER_ROUTE.map(p => ({ ...p, z: p.z + (p.dwell ? 0 : 0.9), dwell: p.dwell ? 'x' : undefined }));
+const capsuleWalker = new Walker(null, capsuleRoute, { object3d: capsule, speed: S.speed });
+
+let ch = null, walker = null;
+async function load() {
+  document.getElementById('loading').style.display = 'grid';
+  const entry = catalog[S.character];
+  const gltf = await loadTemplate(entry, S.textures);
+  if (ch) stage.scene.remove(ch.root);
+  ch = new Character(gltf, entry);
+  stage.scene.add(ch.root);
+  equipProps(ch);
+  walker = new Walker(ch, PROVIDER_ROUTE, S);
+  refresh();
+  document.getElementById('loading').style.display = 'none';
+}
+
+function refresh() {
+  if (!ch) return;
+  applyLook(ch.model, S);
+  Object.assign(walker.opts, { speed: S.speed, fastThreshold: S.fastThreshold, turnRate: S.turnRate });
+  capsuleWalker.opts.speed = S.speed;
+  route.visible = S.showRoute;
+  capsule.visible = S.comparison;
+  walker.paused = capsuleWalker.paused = S.paused;
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
+}
+
+const gui = new GUI({ title: 'Adjust' });
+const fM = gui.addFolder('Movement');
+fM.add(S, 'speed', 0.4, 2.2, 0.01).name('walk speed (m/s)').onChange(refresh);
+fM.add(S, 'fastThreshold', 1.0, 2.0, 0.01).name('fast-walk above').onChange(refresh);
+fM.add(S, 'turnRate', 1, 8, 0.1).name('turn rate (rad/s)').onChange(refresh);
+fM.add(S, 'timeScale', 0.1, 3, 0.05).name('sim time ×');
+fM.add(S, 'paused').onChange(refresh);
+const fV = gui.addFolder('View');
+fV.add(S, 'camera', ['follow', 'side track', 'free']).onChange(v => { if (v === 'free') stage.controls.enabled = true; });
+fV.add(S, 'showRoute').name('show route').onChange(refresh);
+fV.add(S, 'comparison').name('show old capsule figure').onChange(refresh);
+fV.add(S, 'textures', ['1024', '2048']).name('texture size').onChange(load);
+const fL = gui.addFolder('Look (materials)');
+fL.add(S, 'roughnessScale', 0.4, 1.6, 0.01).name('roughness ×').onChange(refresh);
+fL.add(S, 'normalScale', 0, 2.5, 0.05).name('normal detail ×').onChange(refresh);
+fL.add(S, 'hairAlphaCutoff', 0.05, 0.9, 0.01).name('hair cut-off').onChange(refresh);
+fL.add(S, 'envIntensity', 0, 2, 0.05).name('reflections').onChange(refresh);
+fL.close();
+gui.add({ copy() {
+  navigator.clipboard?.writeText(JSON.stringify(S, null, 2));
+  const t = document.getElementById('toast');
+  t.textContent = 'Settings copied - paste them to Claude to make them the default';
+  t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2600);
+} }, 'copy').name('📋 Copy settings');
+gui.add({ reset() { try { localStorage.removeItem(KEY); } catch {} location.reload(); } }, 'reset').name('Reset to defaults');
+
+const camOffset = new THREE.Vector3(-3.2, 2.4, 4.6);
+const tmp = new THREE.Vector3();
+let statT = 0;
+stage.onTick(dtRaw => {
+  if (!ch) return;
+  const dt = dtRaw * S.timeScale;
+  walker.update(dt);
+  capsuleWalker.update(dt);
+  const p = ch.root.position;
+  // keep shadows sharp around the character
+  stage.key.position.set(p.x + 3, 6, p.z + 4);
+  stage.key.target.position.copy(p);
+  if (S.camera !== 'free') {
+    const off = S.camera === 'follow' ? camOffset : tmp.set(0, 1.6, 6.2);
+    const goal = p.clone().add(off);
+    stage.camera.position.lerp(goal, 1 - Math.exp(-dtRaw * 2.5));
+    stage.controls.target.lerp(tmp.set(p.x, 1.0, p.z), 1 - Math.exp(-dtRaw * 4));
+  }
+  statT -= dtRaw;
+  if (statT <= 0) {
+    statT = 0.25;
+    const a = ch.current, clip = a?.getClip().name;
+    document.getElementById('stats').innerHTML =
+      `<b>${ch.entry.label}</b><br>` +
+      `State <b>${walker.state === 'dwell' ? 'stopped' : 'walking'}</b> · clip <b>${clip}</b> · ` +
+      `speed <b>${walker.v.toFixed(2)} m/s</b> · playback <b>×${a?.timeScale.toFixed(2)}</b><br>` +
+      `Next stop: ${PROVIDER_ROUTE.slice(walker.i).concat(PROVIDER_ROUTE).find(r => r.dwell)?.dwell ?? '-'}`;
+  }
+});
+// user dragging the view switches to free camera
+stage.controls.addEventListener('start', () => { if (S.camera !== 'free') { S.camera = 'free'; gui.controllersRecursive().forEach(c => c.updateDisplay()); } });
+
+await load();
+window.__proto = { stage, get ch() { return ch; }, get walker() { return walker; }, S, refresh, load };
+</script>
+</body>
+</html>

@@ -1,0 +1,514 @@
+{
+  "_readme": "One entry per character. Build with: python3 tools/build.py <id>. Clip names on the left are the STANDARD names the app uses; the right side is the Rocketbox source animation. See docs/RULES.md.",
+  "clipSets": {
+    "female_core": {
+      "idle": "all_animations_max_motextr_static/f_idle_neutral_01",
+      "walk": "all_animations_max_motextr_xy/f_walk_neutral_01",
+      "walk_alt": "all_animations_max_motextr_xy/f_walk_neutral_02",
+      "walk_fast": "all_animations_max_motextr_xy/f_walk_fast_01",
+      "look_around": "all_animations_max_motextr_static/f_idle_look_around_01",
+      "check_chart": "all_animations_max_motextr_static/f_documents_check",
+      "sit_down_desk": "all_animations_max_motextr_xyz/f_sit_down_table_left",
+      "sit_idle_desk": "all_animations_max_motextr_static/f_sit_table_idle_neutral_01",
+      "stand_up_desk": "all_animations_max_motextr_xyz/f_sit_stand_up_table_left",
+      "sit_down_chair": "all_animations_max_motextr_xyz/f_sit_down_chair_01",
+      "sit_idle_chair": "all_animations_max_motextr_static/f_sit_chair_idle_neutral_01",
+      "stand_up_chair": "all_animations_max_motextr_xyz/f_sit_stand_up_chair_01"
+    },
+    "male_core": {
+      "idle": "all_animations_max_motextr_static/m_idle_neutral_01",
+      "walk": "all_animations_max_motextr_xy/m_walk_neutral_01",
+      "walk_alt": "all_animations_max_motextr_xy/m_walk_neutral_02",
+      "walk_fast": "all_animations_max_motextr_xy/m_walk_fast_01",
+      "look_around": "all_animations_max_motextr_static/m_idle_look_around_01",
+      "check_chart": "all_animations_max_motextr_static/m_documents_check",
+      "sit_down_desk": "all_animations_max_motextr_xyz/m_sit_down_table_left",
+      "sit_idle_desk": "all_animations_max_motextr_static/m_sit_table_idle_neutral_01",
+      "stand_up_desk": "all_animations_max_motextr_xyz/m_sit_stand_up_table_left",
+      "sit_down_chair": "all_animations_max_motextr_xyz/m_sit_down_chair_01",
+      "sit_idle_chair": "all_animations_max_motextr_static/m_sit_chair_idle_neutral_01",
+      "stand_up_chair": "all_animations_max_motextr_xyz/m_sit_stand_up_chair_01"
+    },
+    "female_patient": {
+      "extends": "female_core",
+      "_note": "patients/visitors: slower gaits for older or unwell people",
+      "walk_slow": "all_animations_max_motextr_xy/f_walk_slow_01",
+      "walk_tired": "all_animations_max_motextr_xy/f_walk_bruised",
+      "lie_down_bed": "synthetic:lie_down",
+      "lie_idle": "synthetic:lie_idle",
+      "get_up_bed": "synthetic:get_up"
+    },
+    "male_patient": {
+      "extends": "male_core",
+      "_note": "patients/visitors: slower gaits for older or unwell people",
+      "walk_slow": "all_animations_max_motextr_xy/m_walk_slow_01",
+      "walk_tired": "all_animations_max_motextr_xy/m_walk_bruised",
+      "lie_down_bed": "synthetic:lie_down",
+      "lie_idle": "synthetic:lie_idle",
+      "get_up_bed": "synthetic:get_up"
+    }
+  },
+  "characters": {
+    "provider_doctor_f01": {
+      "role": "provider",
+      "label": "Physician (female, white coat + stethoscope)",
+      "source": "rocketbox",
+      "avatar": "Professions/Medical_Female_02",
+      "clipSet": "female_core",
+      "textureSizes": [
+        1024,
+        2048
+      ],
+      "status": "built"
+    },
+    "provider_doctor_m01": {
+      "role": "provider",
+      "label": "Physician (male, senior, white coat + tie + stethoscope)",
+      "source": "rocketbox",
+      "avatar": "Professions/Medical_Male_03",
+      "clipSet": "male_core",
+      "textureSizes": [
+        1024,
+        2048
+      ],
+      "status": "built"
+    },
+    "provider_nurse_f01": {
+      "role": "provider",
+      "label": "Nurse (female, white tunic + trousers)",
+      "source": "rocketbox",
+      "avatar": "Professions/Medical_Female_01",
+      "clipSet": "female_core",
+      "textureSizes": [
+        1024,
+        2048
+      ],
+      "status": "built"
+    },
+    "provider_nurse_m01": {
+      "role": "provider",
+      "label": "Nurse (male, all-white uniform)",
+      "source": "rocketbox",
+      "avatar": "Professions/Medical_Male_01",
+      "clipSet": "male_core",
+      "textureSizes": [
+        1024,
+        2048
+      ],
+      "status": "built"
+    },
+    "provider_surgeon_f01": {
+      "role": "provider",
+      "label": "Surgeon (female, green scrubs + cap) - variant of the nurse model",
+      "source": "rocketbox",
+      "avatar": "Professions/Medical_Female_01",
+      "variantOf": "provider_nurse_f01",
+      "clipSet": "female_core",
+      "textureSizes": [
+        1024,
+        2048
+      ],
+      "recolor": [
+        {
+          "material": "body",
+          "color": "#0c6950",
+          "maxSat": 0.15,
+          "minValue": 0.5,
+          "refLum": 0.8,
+          "exclude": [
+            [
+              0.11,
+              0.0,
+              0.325,
+              0.32
+            ],
+            [
+              0.665,
+              0.0,
+              0.89,
+              0.32
+            ]
+          ],
+          "_note": "white tunic+trousers -> surgical green (sampled from Medical_Male_04 scrubs); exclude = the two white shoes in the UV layout"
+        }
+      ],
+      "props": [
+        "surgical_cap"
+      ],
+      "status": "built"
+    },
+    "provider_surgeon_m01": {
+      "role": "provider",
+      "label": "Surgeon (male, green scrubs, cap + mask)",
+      "source": "rocketbox",
+      "avatar": "Professions/Medical_Male_04",
+      "clipSet": "male_core",
+      "textureSizes": [
+        1024,
+        2048
+      ],
+      "status": "built"
+    },
+    "ems_paramedic_f01": {
+      "role": "ems",
+      "label": "Paramedic (female, EMS uniform)",
+      "source": "rocketbox",
+      "avatar": "Professions/Medical_Female_03",
+      "clipSet": "female_core",
+      "textureSizes": [
+        1024
+      ],
+      "status": "built"
+    },
+    "ems_paramedic_m01": {
+      "role": "ems",
+      "label": "Paramedic (male, EMS uniform)",
+      "source": "rocketbox",
+      "avatar": "Professions/Medical_Male_02",
+      "clipSet": "male_core",
+      "textureSizes": [
+        1024
+      ],
+      "status": "built"
+    },
+    "transport_tech_f01": {
+      "role": "transport",
+      "label": "Patient transporter (female, navy scrubs) - variant of the nurse model",
+      "source": "rocketbox",
+      "avatar": "Professions/Medical_Female_01",
+      "clipSet": "female_core",
+      "textureSizes": [
+        1024
+      ],
+      "status": "built",
+      "variantOf": "provider_nurse_f01",
+      "recolor": [
+        {
+          "material": "body",
+          "color": "#26395c",
+          "maxSat": 0.15,
+          "minValue": 0.5,
+          "refLum": 0.8,
+          "exclude": [
+            [
+              0.11,
+              0.0,
+              0.325,
+              0.32
+            ],
+            [
+              0.665,
+              0.0,
+              0.89,
+              0.32
+            ]
+          ],
+          "_note": "white uniform -> navy scrubs; shoes stay white"
+        }
+      ]
+    },
+    "transport_tech_m01": {
+      "role": "transport",
+      "label": "Patient transporter (male, navy scrubs) - variant of the surgeon model, cap+mask removed",
+      "source": "rocketbox",
+      "avatar": "Professions/Medical_Male_04",
+      "clipSet": "male_core",
+      "textureSizes": [
+        1024
+      ],
+      "status": "built",
+      "variantOf": "provider_surgeon_m01",
+      "hideMaterials": [
+        "protection"
+      ],
+      "recolor": [
+        {
+          "material": "body",
+          "mode": "green",
+          "color": "#26395c",
+          "refLum": 0.26,
+          "_note": "green scrubs -> navy"
+        }
+      ]
+    },
+    "security_f01": {
+      "role": "security",
+      "label": "Security officer (female)",
+      "source": "rocketbox",
+      "avatar": "Professions/Security_Female_01",
+      "clipSet": "female_core",
+      "textureSizes": [
+        1024
+      ],
+      "status": "built"
+    },
+    "security_m01": {
+      "role": "security",
+      "label": "Security officer (male)",
+      "source": "rocketbox",
+      "avatar": "Professions/Security_Male_01",
+      "clipSet": "male_core",
+      "textureSizes": [
+        1024
+      ],
+      "status": "built"
+    },
+    "registration_clerk_f01": {
+      "role": "registration",
+      "label": "Registration clerk (female, blazer)",
+      "source": "rocketbox",
+      "avatar": "Professions/Business_Female_02",
+      "clipSet": "female_core",
+      "textureSizes": [
+        1024
+      ],
+      "status": "built"
+    },
+    "registration_clerk_m01": {
+      "role": "registration",
+      "label": "Registration clerk (male, shirt + tie-less)",
+      "source": "rocketbox",
+      "avatar": "Professions/Business_Male_06",
+      "clipSet": "male_core",
+      "textureSizes": [
+        1024
+      ],
+      "status": "built"
+    },
+    "patient_adult_f01": {
+      "role": "patient",
+      "label": "Patient (female adult, everyday clothes)",
+      "source": "rocketbox",
+      "avatar": "Adults/Female_Adult_02",
+      "clipSet": "female_patient",
+      "textureSizes": [
+        1024
+      ],
+      "status": "built"
+    },
+    "patient_adult_m01": {
+      "role": "patient",
+      "label": "Patient (male adult, everyday clothes)",
+      "source": "rocketbox",
+      "avatar": "Adults/Male_Adult_13",
+      "clipSet": "male_patient",
+      "textureSizes": [
+        1024
+      ],
+      "status": "built"
+    },
+    "radiology_tech_f01": {
+      "role": "radiology",
+      "label": "Radiologic technologist (female, wine scrubs) - variant of the nurse model",
+      "source": "rocketbox",
+      "avatar": "Professions/Medical_Female_01",
+      "clipSet": "female_core",
+      "textureSizes": [
+        1024
+      ],
+      "status": "built",
+      "variantOf": "provider_nurse_f01",
+      "recolor": [
+        {
+          "material": "body",
+          "color": "#5c1e33",
+          "maxSat": 0.15,
+          "minValue": 0.5,
+          "refLum": 0.8,
+          "exclude": [
+            [
+              0.11,
+              0.0,
+              0.325,
+              0.32
+            ],
+            [
+              0.665,
+              0.0,
+              0.89,
+              0.32
+            ]
+          ],
+          "_note": "white uniform -> wine scrubs; shoes stay white"
+        }
+      ]
+    },
+    "radiology_tech_m01": {
+      "role": "radiology",
+      "label": "Radiologic technologist (male, wine scrubs) - variant of the surgeon model, cap+mask removed",
+      "source": "rocketbox",
+      "avatar": "Professions/Medical_Male_04",
+      "clipSet": "male_core",
+      "textureSizes": [
+        1024
+      ],
+      "status": "built",
+      "variantOf": "provider_surgeon_m01",
+      "hideMaterials": [
+        "protection"
+      ],
+      "recolor": [
+        {
+          "material": "body",
+          "mode": "green",
+          "color": "#5c1e33",
+          "refLum": 0.26,
+          "_note": "green scrubs -> wine"
+        }
+      ]
+    },
+    "patient_older_f01": {
+      "role": "patient",
+      "label": "Older patient (female, cardigan) - Female_Adult_09 with grey hair",
+      "source": "rocketbox",
+      "avatar": "Adults/Female_Adult_09",
+      "clipSet": "female_patient",
+      "textureSizes": [
+        1024
+      ],
+      "status": "built",
+      "recolor": [
+        {
+          "material": "head",
+          "mode": "grey",
+          "exclude": [
+            [
+              0,
+              0.6,
+              0.5,
+              1.0
+            ],
+            [
+              0.355,
+              0.235,
+              0.645,
+              0.52
+            ],
+            [
+              0.2,
+              0.5,
+              0.8,
+              0.8
+            ]
+          ],
+          "_note": "grey hair (age); eyes/mouth excluded"
+        },
+        {
+          "material": "opacity",
+          "mode": "grey"
+        }
+      ]
+    },
+    "patient_older_f02": {
+      "role": "patient",
+      "label": "Older patient (female, wrap cardigan) - Female_Adult_14 with grey hair",
+      "source": "rocketbox",
+      "avatar": "Adults/Female_Adult_14",
+      "clipSet": "female_patient",
+      "textureSizes": [
+        1024
+      ],
+      "status": "built",
+      "recolor": [
+        {
+          "material": "head",
+          "mode": "grey",
+          "exclude": [
+            [
+              0,
+              0.6,
+              0.5,
+              1.0
+            ],
+            [
+              0.25,
+              0.6,
+              1.0,
+              0.8
+            ],
+            [
+              0.34,
+              0.27,
+              0.66,
+              0.52
+            ],
+            [
+              0.2,
+              0.5,
+              0.8,
+              0.8
+            ]
+          ],
+          "_note": "grey hair (age); eyes/mouth excluded"
+        },
+        {
+          "material": "opacity",
+          "mode": "grey"
+        }
+      ]
+    },
+    "patient_older_m01": {
+      "role": "patient",
+      "label": "Older patient (male, white hair, blazer)",
+      "source": "rocketbox",
+      "avatar": "Adults/Male_Adult_03",
+      "clipSet": "male_patient",
+      "textureSizes": [
+        1024
+      ],
+      "status": "built"
+    },
+    "patient_older_m02": {
+      "role": "patient",
+      "label": "Older patient (male, grey beard, vest)",
+      "source": "rocketbox",
+      "avatar": "Adults/Male_Adult_05",
+      "clipSet": "male_patient",
+      "textureSizes": [
+        1024
+      ],
+      "status": "built"
+    },
+    "patient_older_m03": {
+      "role": "patient",
+      "label": "Older patient (male, balding, grey shirt)",
+      "source": "rocketbox",
+      "avatar": "Adults/Male_Adult_14",
+      "clipSet": "male_patient",
+      "textureSizes": [
+        1024
+      ],
+      "status": "built"
+    },
+    "visitor_adult_f01": {
+      "role": "visitor",
+      "label": "Visitor / caretaker (female, brown dress)",
+      "source": "rocketbox",
+      "avatar": "Adults/Female_Adult_11",
+      "clipSet": "female_patient",
+      "textureSizes": [
+        1024
+      ],
+      "status": "built"
+    },
+    "visitor_adult_m01": {
+      "role": "visitor",
+      "label": "Visitor / caretaker (male, denim jacket)",
+      "source": "rocketbox",
+      "avatar": "Adults/Male_Adult_12",
+      "clipSet": "male_patient",
+      "textureSizes": [
+        1024
+      ],
+      "status": "built"
+    }
+  },
+  "lie": {
+    "_note": "generated lying clips: legs lifted level (tilted legTilt rad down), turned onto the bed and moved `back` m from the bed-edge seat; lying pelvis `height` m above the floor (mattress top 0.45 m)",
+    "back": 0.26,
+    "height": 0.58,
+    "headLift": 0.26,
+    "legTilt": 0.07,
+    "armLift": 0.1
+  }
+}

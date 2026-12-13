@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Test · body vs furniture while sitting / lying</title>
+<style>body{font:13px ui-monospace,monospace;margin:16px} td,th{padding:3px 10px;text-align:left} .bad{color:#b3262d;font-weight:700} .ok{color:#1f7a4a}</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<h3>Body vs furniture: walk in → sit / lie → get up → walk away (fixed 30 fps steps, every 3rd vertex)</h3>
+<p>Overlap = how deep any skin vertex goes into a solid part. Padded surfaces (seat, mattress, pillow) allow 3 cm of sink-in; everything else 1 cm. Run with <code>?chars=a,b&amp;kinds=desk,chair</code> to narrow it down.</p>
+<div id="out">running…</div>
+<script type="module">
+import * as THREE from 'three';
+import { loadCatalog, loadTemplate, Character } from '../../prototypes/shared/characters.js';
+import { Walker } from '../../prototypes/shared/locomotion.js';
+import { makeWorkstation, makeWaitingChair, makeExamChair, makeHospitalBed, bedSeat, placeAt, canSit } from '../../prototypes/shared/seating.js';
+import { BodyProbe, collectColliders } from '../../prototypes/shared/collision.js';
+import { makeCTScanner, CTRig } from '../../prototypes/shared/imaging.js';
+import { makeWheelchair } from '../../prototypes/shared/transport.js';
+
+const q = new URLSearchParams(location.search);
+const CHARS = (q.get('chars') ?? 'provider_nurse_f01,provider_doctor_m01,patient_older_f01,patient_older_m01').split(',');
+const KINDS = (q.get('kinds') ?? 'desk,chair,exam,bed,examtable,ct,wheelchair').split(',');
+const scene = new THREE.Scene();
+const catalog = await loadCatalog();
+
+// furniture at the origin, sitter facing +Z (seat pose = origin); a neighbour desk 1.7 m away
+function setup(kind) {
+  const g = new THREE.Group(); scene.add(g);
+  let seat, sitKind, chair = null, furniture = null, rig = null;
+  if (kind === 'desk') {
+    const w = makeWorkstation({ width: 1.4, parked: true }); g.add(w);
+    const n1 = makeWorkstation({ width: 1.4, parked: true }); n1.position.x = 1.7; g.add(n1);
+    const n2 = makeWorkstation({ width: 1.4, parked: true }); n2.position.x = -1.7; g.add(n2);
+    seat = { x: 0, z: 0, r: 0 }; sitKind = 'desk'; chair = w.userData.chair; furniture = w;
+  } else if (kind === 'chair' || kind === 'exam') {
+    const mk = kind === 'chair' ? makeWaitingChair : makeExamChair;
+    for (const x of [-0.64, 0, 0.64]) { const c = mk(); c.position.x = kind === 'chair' ? x : x * 1.4; g.add(c); }
+    seat = { x: 0, z: 0, r: 0 }; sitKind = 'chair';
+  } else if (kind === 'wheelchair') {
+    g.add(makeWheelchair());
+    seat = { x: 0, z: 0, r: 0 }; sitKind = 'chair';
+  } else if (kind === 'ct') {
+    const ct = makeCTScanner(); g.add(ct);
+    seat = bedSeat({ x: 0, z: 0, r: 0 }); sitKind = 'bed'; rig = new CTRig(ct);
+  } else {
+    const b = makeHospitalBed({ style: kind === 'bed' ? 'bed' : 'exam' }); g.add(b);
+    seat = bedSeat({ x: 0, z: 0, r: 0 }); sitKind = 'bed';
+  }
+  return { g, seat, sitKind, chair, furniture, rig };
+}
+
+async function run(id, kind, stopAt = null) {
+  const entry = catalog[id];
+  const ch = new Character(await loadTemplate(entry, '1024'), entry);
+  const f = setup(kind);
+  if (!canSit(ch, f.sitKind)) { f.g.removeFromParent(); return null; }
+  scene.add(ch.root);
+  // start 2.5 m out in front, sit for 3 s, then walk away
+  const s = kind === 'desk' ? -1 : 1;        // desks are walked up to from behind the chair
+  const route = [{ x: f.seat.x + 0.6, z: f.seat.z + 2.6 * s },
+    { sit: f.sitKind, seat: f.seat, furniture: f.furniture, rig: f.rig, dwellTime: f.rig ? 12 : 3 },
+    { x: f.seat.x - 1.2, z: f.seat.z + 2.8 * s }];
+  const w = new Walker(ch, route, { speed: 1.0 });
+  const probe = new BodyProbe(ch, collectColliders(f.g), { stride: stopAt != null ? 1 : 3 });
+  const dt = 1 / 30;
+  let sat = false, frames = 0;
+  const trace = [], pelvis = ch.bone('Bip01 Pelvis'), pv = new THREE.Vector3();
+  let prevP = null, maxJump = { d: 0, when: '' };
+  for (; frames < 30 * 60; frames++) {
+    w.update(dt);
+    if (stopAt != null) {
+      if (stopAt === 'held' ? !(w.sit && w.sit.phase === 'sit' && w.sit.t > 1) : frames * dt < stopAt) continue;
+      probe.keepPoints = true; probe.sample('view');
+      return { ch, f, w, probe };
+    }
+    const label = `${w.state}${w.sit ? ':' + w.sit.step : ''} ${(frames * dt).toFixed(1)}s`;
+    probe.sample(label);
+    // animation pops: how far the pelvis moves in one frame (walking at 1.3 m/s = 4.3 cm)
+    pelvis.getWorldPosition(pv);
+    if (prevP) { const j = pv.distanceTo(prevP); if (j > maxJump.d) maxJump = { d: j, when: label }; }
+    prevP = (prevP ?? new THREE.Vector3()).copy(pv);
+    if (frames % (q.get('trace') === 'all' ? 1 : 6) === 0) { pelvis.getWorldPosition(pv); trace.push(`${(frames * dt).toFixed(1)} ${w.state}${w.sit ? ':' + w.sit.step : ''} (${pv.x.toFixed(2)},${pv.z.toFixed(2)})`); }
+    if (w.state === 'sitting') sat = true;
+    if (sat && w.state === 'moving' && w.i === w.route.length - 1) {   // walking off toward the last point
+      for (let k = 0; k < 45; k++) { w.update(dt); probe.sample(`leaving ${(frames * dt).toFixed(1)}s`); }
+      break;
+    }
+  }
+  scene.remove(ch.root); f.g.removeFromParent(); ch.mixer.stopAllAction();
+  return { id, kind, sat, seconds: +(frames * dt).toFixed(1), worstCm: +(probe.worst.depth * 100).toFixed(1), through: probe.worst.through, collider: probe.worst.collider, bone: probe.worst.bone, when: probe.worst.frame, at: probe.worst.at, hits: probe.hits, jumpCm: +(maxJump.d * 100).toFixed(1), jumpWhen: maxJump.when, trace: q.get('trace') ? trace : undefined };
+}
+
+if (q.get('profile')) {
+  // seated underside profile: ?profile=<char>,<kind>  -> min skin height per 2 cm of seat depth
+  const [id, kind] = q.get('profile').split(',');
+  const r = await run(id, kind, 'held');
+  const bins = {};
+  const v = new THREE.Vector3();
+  r.ch.model.traverse(o => {
+    if (!o.isSkinnedMesh) return;
+    const si = o.geometry.attributes.skinIndex, sw = o.geometry.attributes.skinWeight;
+    const ok = o.skeleton.bones.map(b => /Pelvis|Thigh|Spine$|^Bip01$/.test(b.name.replace(/_/g, ' ')) && !/Calf|Foot|Toe/.test(b.name));
+    for (let i = 0; i < o.geometry.attributes.position.count; i++) {
+      let w = 0; for (let k = 0; k < 4; k++) if (ok[si.getComponent(i, k)]) w += sw.getComponent(i, k);
+      if (w < 0.6) continue;
+      o.getVertexPosition(i, v).applyMatrix4(o.matrixWorld);
+      const lx = v.x - r.f.seat.x, lz = v.z - r.f.seat.z;
+      if (Math.abs(lx) > 0.2 || v.y > 1.0) continue;
+      const b = Math.round(lz / 0.02) * 2;
+      bins[b] = Math.min(bins[b] ?? 9, +v.y.toFixed(3));
+    }
+  });
+  window.__result = [{ step: r.w.sit?.step, profile: Object.entries(bins).sort((a, b) => a[0] - b[0]).filter(([k]) => k >= -30 && k <= 50) }];
+} else if (q.get('view')) {
+  // render one moment: ?view=<char>,<kind>,<seconds>[,cam]  hit vertices drawn red
+  const [id, kind, t, cam = 'side'] = q.get('view').split(',');
+  document.body.innerHTML = '';
+  document.body.style.margin = 0;
+  const r = await run(id, kind, +t);
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(innerWidth, innerHeight); document.body.appendChild(renderer.domElement);
+  scene.background = new THREE.Color(0xe8edf0);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 2.2));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(2, 5, 3); scene.add(sun);
+  scene.add(new THREE.GridHelper(10, 20, 0xb0bcc4, 0xccd5db));
+  for (const m of r.f.g.children) m.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.55; } });
+  const pts = new THREE.Points(new THREE.BufferGeometry().setFromPoints(r.probe.points), new THREE.PointsMaterial({ color: 0xff0000, size: 0.012, depthTest: false }));
+  pts.renderOrder = 9; scene.add(pts);
+  const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.05, 50);
+  const P0 = { side: [2.6, 1.4, 0.4], front: [0.3, 1.6, 2.8], top: [0.01, 3.6, 0.3], back: [-1.2, 1.5, -2.4] }[cam];
+  camera.position.set(...P0); camera.lookAt(0, 0.6, 0.1);
+  renderer.render(scene, camera);
+  const d = document.createElement('div');
+  d.style.cssText = 'position:fixed;left:8px;top:6px;font:14px monospace';
+  d.textContent = `${id} ${kind} t=${t}s  ${r.w.state}${r.w.sit ? ':' + r.w.sit.step : ''}  hits=${r.probe.points.length}  worst=${(r.probe.worst.depth * 100).toFixed(1)}cm ${r.probe.worst.collider ?? ''}`;
+  document.body.appendChild(d);
+  window.__result = [{ hits: r.probe.points.length, worst: r.probe.worst }];
+} else {
+const results = [];
+for (const id of CHARS) for (const k of KINDS) {
+  const r = await run(id, k);
+  if (r) results.push(r);
+  document.getElementById('out').textContent = `running… ${results.length}`;
+}
+const row = r => `<tr><td>${r.id}</td><td>${r.kind}</td><td>${r.sat ? 'yes' : '<b class=bad>no</b>'}</td><td class="${r.worstCm > 0 ? 'bad' : 'ok'}">${r.through ? 'THROUGH' : r.worstCm + ' cm'}</td><td>${r.collider ?? ''}</td><td>${r.when}</td><td class="${r.jumpCm > 6 ? 'bad' : 'ok'}">${r.jumpCm} cm ${r.jumpCm > 6 ? r.jumpWhen : ''}</td></tr>`;
+document.getElementById('out').innerHTML = `<table><tr><th>character</th><th>furniture</th><th>sat</th><th>worst overlap</th><th>part</th><th>when</th><th>max pelvis jump / frame</th></tr>${results.map(row).join('')}</table>`;
+window.__result = results;
+}
+</script>
+</body>
+</html>
